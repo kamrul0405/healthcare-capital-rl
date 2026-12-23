@@ -1,0 +1,17 @@
+{
+  "seeds": [1,2,3],
+  "steps": 32768,
+  "benchmark_steps": 65536,
+  "weights": [0,2],
+  "test_seeds": [10001,10033],
+  "price_multipliers": [1.0,1.25],
+  "horizon": 20,
+  "demand": [110,85,75,130],
+  "capacity": [104,62,46,113],
+  "unit_price": [0.85,1.05,1.35,0.95],
+  "budget": 3.0,
+  "growth": 0.006,
+  "demand_sd": 0.08,
+  "price_sd": 0.1,
+  "depreciation": 0.002
+}
