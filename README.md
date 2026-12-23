@@ -104,5 +104,3 @@ For NHS data see the [separate rebuild instructions](data/README.md). For the [e
 ## Research software
 
 Training uses CleanRL, Gymnasium and PyTorch. NumPy replays logged decisions and Matplotlib produces the figures. The reported results come from the recorded experiments. Source-plot readings and NHS activity totals are identified separately.
-
-[OpenAI Codex](https://openai.com/codex/) (GPT-6) was used for study design, programming, running experiments, analysis, figures, writing and version control. Its tools from OpenAI included Web Search for literature, the PDF skill for document checks, Computer Use for browser access and the GitHub connector for account checks.
