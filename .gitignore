@@ -6,3 +6,4 @@ paper/
 *.ckpt
 *.cleanrlmodel
 .env
+*-stderr.txt
