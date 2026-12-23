@@ -11,7 +11,7 @@ from matplotlib.path import Path as MP
 
 def price():
     b = Sheet(211)
-    b.head(0, "a", "Repricing the original orders")
+    b.head(0, "a", "Repricing the original spending")
     b.head(263, "b", "Break-even contribution")
     b.line(249, 1, 249, 209)
     b.text(0, 27, "Coverage cost of the equity policy (pp)", 7.6, SUB)
@@ -36,7 +36,7 @@ def price():
     a.text(cross, 0.96, f"{cross:.1f}%", color=RUST, weight="bold", ha="center", fontsize=10)
     a.text(cross, 0.825, "Crossover", ha="center", fontsize=7.3, color=INK)
     a.text(3, -0.17, "Coverage gain", color=TEAL, fontsize=7.2, weight="bold")
-    b.text(132, 197, "Regional purchasing-power gap removed (%)", 7.8, INK, ha="center")
+    b.text(132, 197, "Regional purchasing power gap removed (%)", 7.8, INK, ha="center")
     tab = read(P / "summary.csv")
     for n, (label, method) in enumerate(
         [
@@ -45,7 +45,7 @@ def price():
             ("Equal", "equal"),
             ("Demand", "demand"),
             ("Shortfall", "shortfall"),
-            ("Lowest first", "worst"),
+            ("Priority rule", "worst"),
         ]
     ):
         y = 58 + 22 * n
@@ -81,7 +81,7 @@ def decision():
     """A single investment step, using actual initial-condition ratios."""
     b = Sheet(129)
     cfg = json.loads(Path("configs/study.json").read_text())
-    b.head(0, "a", "Starting capacity")
+    b.head(0, "a", "Initial capacity")
     b.head(178, "b", "Quarterly investment")
     b.head(359, "c", "Service delivered")
     b.text(0, 26, "Share of median demand (%)", 7.4, SUB)

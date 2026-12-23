@@ -1,36 +1,42 @@
 # Equipment prices and equitable outpatient investment with proximal policy optimisation
 
-**BIOE70077 · working analysis · December 2026**
+**BIOE70077 · Healthcare systems engineering**
 
-Does penalising the gap between regional service rates narrow that gap by more than five percentage points while keeping the loss in overall coverage below one point? All policies receive the same capital. The study counts appointments in four synthetic regions. It cannot measure clinical benefit.
+How much coverage does a health system give up when it invests in the region with the poorest access? In four simulated outpatient regions, an equity penalty reduced the gap in service rates by **12.57 percentage points** and reduced total coverage by **0.94 points**. The uncertainty interval extended above the one-point limit set before training. A simple rule that prioritised the lowest capacity-to-demand ratio achieved a smaller gap at similar coverage.
 
-**Primary source.** J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347v2), arXiv:1707.06347v2 (2017), sections 6.1–6.2, Figure 3 and Table 3. The brief permits arXiv. The replication covers the PPO (Clip) InvertedPendulum trace. The publication describing the implementation is [Huang et al., JMLR 23(274), 1–18, 2022](https://www.jmlr.org/papers/v23/21-1342.html). Unmodified [CleanRL trainer at fe8d8a0](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo_continuous_action.py) and [MIT licence and notices](vendor/LICENSE). The study transfers the algorithm, not trained parameters. The synthetic simulator, delayed installation, equity objective, heuristics and analyses are project-specific.
+[Graphical abstract](figures/journal/overview.pdf) · [Study design](docs/protocol.md) · [Price experiment](docs/price-protocol.md) · [Methods and limitations](docs/methods.md) · [Evidence guide](docs/rubric.md) · [NHS data](data/README.md)
 
-[Protocol before fitting](docs/protocol.md) · [Methods and limitations](docs/methods.md) · [Assessment audit](docs/rubric.md) · [Open-data provenance](data/README.md) · [Earlier pilot](docs/study.md)
+## What the investment bought
 
-## Main assessment question
+![Regional capital shares and changes in the percentage of demand served over 20 quarters](figures/journal/allocation.png)
 
-![Capital shifts towards Region C, changing demand served in each region](figures/journal/allocation.png)
+Each policy invests three units of capital per quarter for five years. **Standard PPO** maximises system coverage. **Equity PPO** subtracts a quarter of the gap between the highest and lowest regional service rates from its reward. Both policies order equipment at the current price and receive the capacity one quarter later.
 
-Region C received 60.2% of the budget with the moderate penalty, compared with 17.3% without it. Its mean fulfilment rose by 14.2 percentage points (pp). Service fell in the three other regions. Read the ribbons at their endpoints. They show the same regions under two policies.
+The two ends of each ribbon show the same region under the two policies. Region C starts with the largest relative shortage and the highest equipment price. Its share rises from 17.3% to 60.2%. It serves an additional 14.2 percentage points (pp) of demand on average. Service falls in the other three regions.
 
-[Graphical abstract (PDF)](figures/journal/overview.pdf) · [Decision model](figures/journal/decision.pdf) · [Region C through time](figures/journal/trajectory.pdf)
+[Quarterly decision model](figures/journal/decision.pdf) · [Region C through time](figures/journal/trajectory.pdf) · [Raw regional results](results/study/quarterly.csv)
 
-### Reproducing one published result
+## Reproducing one published result
 
-![Replication and source readings](figures/journal/replication.png)
+The starting point is Schulman, Wolski, Dhariwal, Radford and Klimov, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347v2), arXiv:1707.06347v2 (2017), sections 6.1–6.2, Figure 3 and Table 3. We reproduce the early part of the InvertedPendulum PPO (Clip) curve using the [CleanRL implementation](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo_continuous_action.py) at commit fe8d8a0, described by [Huang et al., JMLR 23(274), 1–18 (2022)](https://www.jmlr.org/papers/v23/21-1342.html). The trainer is unchanged and its [MIT licence](vendor/LICENSE) is included.
 
-The local five-seed mean over the final 100 episodes was 987.94. At 32,768 steps all local curves reached 1,000 within the last 4,096-step bin, compared with about 296 on the published line. Only the rise towards near-ceiling returns is replicated. The implementation, simulator version and time budget differ. Original markers are from the plotted line, not author-provided raw observations.
+We initialise new networks for the healthcare application. The outpatient simulator, equity objective, four allocation rules, price experiment and capital recovery analysis were developed for this project.
 
-### Primary test on 128 shared paths
+![Mean and range of local PPO returns compared with four readings from the source paper](figures/journal/replication.png)
 
-![Paired regional effects with thresholds and paired intervals](figures/journal/effects.png)
+Mean return over the final 100 completed episodes was 987.94 across five training seeds. At 32,768 steps the local mean was already 1,000, compared with about 296 on the published curve. The scaled run reproduces near-ceiling performance but differs in early learning. The implementation, simulator version and training horizon differ. Diamonds are approximate readings of the source plot.
 
-At base prices the moderate policy reduced the gap by 12.57 pp (95% interval 10.61–14.53) but cost 0.94 pp of coverage (0.67–1.22). The joint criterion was not met. A simple lowest-ratio rule had a 1.02 pp smaller gap than moderate PPO (0.49–1.56). Results are conditional on the synthetic model and test paths.
+## Main experiment on 128 matched paths
 
-### Why prices matter
+The prespecified question was whether equity PPO could narrow the gap by more than 5 pp at a coverage cost below 1 pp. Both paired 95% intervals had to clear their thresholds.
 
-The [separate protocol](docs/price-protocol.md) uses ten additional fits and 256 fresh paths. We changed the regional price medians to their harmonic mean. This keeps expected purchasing power under equal allocation fixed. Quarterly price shocks remain. Reported intervals pair five training seeds and condition on the test paths.
+![Gap reduction, coverage cost and minimum regional access gain with paired 95% intervals](figures/journal/effects.png)
+
+The gap fell by 12.57 pp (10.61–14.53) at a coverage cost of 0.94 pp (0.67–1.22). Only the gap criterion was established. Minimum regional access rose by 8.60 pp and maximum access fell by 3.97 pp. The [priority rule](results/study/priority.csv) produced a gap 1.02 pp smaller than equity PPO (0.49–1.56). The [fixed spending comparison](results/study/feedback.csv) found little added coverage from reacting to each new observation.
+
+## Why prices matter
+
+We evaluated the original policies on 256 fresh paths, then compared them with ten additional fits under the [price protocol](docs/price-protocol.md). This second set of paths gives a separate estimate of the original coverage loss. In the second price structure we replaced the four regional price medians with their harmonic mean. This preserves expected purchasing power when capital is divided equally. Quarterly price shocks remain. Reported intervals pair five training seeds and condition on the test paths. Positive changes in coverage and visits favour equity PPO. A positive gap reduction means inequality decreased.
 
 |Price experiment|Change in coverage (pp)|Reduction in regional gap (pp)|Change in five-year appointments|
 |---|---:|---:|---:|
@@ -38,7 +44,7 @@ The [separate protocol](docs/price-protocol.md) uses ten additional fits and 256
 |Original orders repriced|+0.13 [0.10, 0.16]|10.22 [8.74, 11.70]|+10.6 [7.5, 13.7]|
 |Common median and retraining|+0.10 [0.07, 0.14]|7.75 [5.70, 9.80]|+8.6 [5.9, 11.3]|
 
-The difference in the coverage cost was 1.06 pp [0.79, 1.34]. At regional prices the equity policy supplied 102.9 fewer slots, of which 18.8 would have gone unused. At a common median after retraining, it supplied 2.6 more and left 6.0 fewer idle. This is an accounting identity for simulated visits. The price sweep is exploratory. Its zero crossing measures convergence in purchasing power, never a discount to negotiate.
+The coverage cost changed by 1.06 pp [0.79, 1.34]. At regional prices, equity PPO supplied 102.9 fewer slots and left 18.8 fewer idle, a net loss of 84.1 visits. After retraining at the common median, it supplied 2.6 more slots and left 6.0 fewer idle. The exploratory curve below holds orders fixed and plots coverage **cost**, the negative of the coverage change above. The crossover measures convergence of purchasing power. It does not estimate a procurement discount.
 
 ![How the price structure changes coverage costs and the net contribution required to recover capital](figures/journal/price.png)
 
@@ -55,9 +61,9 @@ python -m venv .venv
 .\.venv\Scripts\python scripts/verify.py
 ~~~
 
-- **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10 seconds here. The actor test is skipped. The ZIP excludes fitted weights and the paper.
-- **Full Git clone.** Run git clone https://github.com/kamrul0405/healthcare-capital-rl.git and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This takes about 19 seconds, including 16 tests. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
-- **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The study and pilot graphics from earlier revisions remain separate.
+- **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including 16 tests. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories.
 
 ## Training from scratch
 
@@ -86,15 +92,17 @@ On this Ryzen 7 260 laptop with 15.3 GiB usable RAM, the five benchmark fits too
 
 ## Source checks
 
-The paper PDF is excluded. To re-read the published reference points, download [version 2](https://arxiv.org/pdf/1707.06347v2) and run the following optional commands with the PDF path substituted. The reader checks the grid, line colour and span. It uses PyMuPDF only for this step. The CSV of five reference points is already included.
+The source paper and the coursework manuscript are excluded. To re-read the published reference points, download [version 2](https://arxiv.org/pdf/1707.06347v2) and run the following optional commands with the PDF path substituted. The reader checks the grid, line colour and span. It uses PyMuPDF only for this step. The CSV of five reference points is already included.
 
 ~~~powershell
 .\.venv\Scripts\python -m pip install PyMuPDF==1.27.2.3
 .\.venv\Scripts\python scripts/paper_points.py path/to/1707.06347v2.pdf
 ~~~
 
-For NHS data see the [separate rebuild instructions](data/README.md). For the exploratory pilot only, use scripts/benchmark.py, python -m src.pilot and scripts/analyse.py with configs/pilot.json. That study measured service one period earlier. Never pool its estimates with those in results/study.
+For NHS data see the [separate rebuild instructions](data/README.md). For the [exploratory pilot](docs/study.md) only, use scripts/benchmark.py, python -m src.pilot and scripts/analyse.py with configs/pilot.json. That study measured service one period earlier. Never pool its estimates with those in results/study.
 
-## Disclosures
+## Research software
 
-OpenAI Codex (GPT-6, [OpenAI](https://openai.com/codex/)) assisted with planning, literature searches, coding, local experiment execution, graphics, drafting and Git management. OpenAI supplied each of these tools in [Codex](https://openai.com/codex/). Web search checked sources, the PDF skill guided document inspection and layout checks, Computer Use checked browser availability, and the GitHub connector identified the connected account. Git, Git Credential Manager and GitHub CLI handled repository operations. No human collaboration has been recorded. The student must verify this disclosure and confirm any additional support before submission. Experiment claims come from the included logs and trace analysis. The source-figure readings and NHS aggregate data are labelled separately. This repository excludes the manuscript.
+Training uses CleanRL, Gymnasium and PyTorch. NumPy replays logged decisions and Matplotlib produces the figures. The reported results come from the recorded experiments. Source-plot readings and NHS activity totals are identified separately.
+
+[OpenAI Codex](https://openai.com/codex/) (GPT-6) was used for study design, programming, running experiments, analysis, figures, writing and version control. Its tools from OpenAI included Web Search for literature, the PDF skill for document checks, Computer Use for browser access and the GitHub connector for account checks.

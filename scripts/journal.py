@@ -9,6 +9,7 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from typography import FAMILY
 from matplotlib.patches import PathPatch, Rectangle
 from matplotlib.path import Path as MP
 
@@ -30,7 +31,7 @@ mpl.rcParams.update(
         "svg.fonttype": "none",
         "svg.hashsalt": "BIOE70077",
         "text.color": INK,
-        "font.family": "DejaVu Sans",
+        "font.family": FAMILY,
         "font.size": 8,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -42,8 +43,8 @@ mpl.rcParams.update(
         "ytick.color": SUB,
         "xtick.major.size": 0,
         "ytick.major.size": 0,
-        "xtick.labelsize": 7.2,
-        "ytick.labelsize": 7.2,
+        "xtick.labelsize": 8.1,
+        "ytick.labelsize": 8.1,
         "lines.solid_capstyle": "round",
         "axes.unicode_minus": True,
     }
@@ -71,17 +72,17 @@ class Sheet:
     def panel(self, x, y, w, h):
         return self.fig.add_axes([x / self.w, 1 - (y + h) / self.h, w / self.w, h / self.h])
 
-    def text(self, x, y, s, size=8, c=INK, weight="normal", ha="left", serif=False, **kw):
+    def text(self, x, y, s, size=8, c=INK, weight="normal", ha="left", **kw):
         self.bg.text(
             x,
             y,
             s,
             va="center",
             ha=ha,
-            fontsize=size,
+            fontsize=size * (1.10 if size < 15 else 1),
             color=c,
             weight=weight,
-            family="STIXGeneral" if serif else "DejaVu Sans",
+            family=FAMILY,
             **kw,
         )
 
@@ -170,7 +171,7 @@ def allocation():
         a.set(xlim=(1, 20), ylim=(-16, 33), xticks=[], yticks=[])
         a.axhline(0, color="#A3B5C1", lw=0.65)
         a.set_yticks([0, 20], ["0", "+20"])
-        a.tick_params(axis="y", labelsize=6.6)
+        a.tick_params(axis="y", labelsize=7.6)
         a.axhline(20, color=GRID, lw=0.45, ls=":")
         a.fill_between(q, mu - h, mu + h, color=REG[j], alpha=0.27, linewidth=0)
         a.plot(q, mu, lw=1.5, c=INK if j != 2 else TEAL)
@@ -259,7 +260,7 @@ def effects():
         [
             ("gap", "Gap reduction", 5, 18, [0, 5, 10, 15]),
             ("coverage", "Coverage lost", 1, 1.35, [0, 0.5, 1]),
-            ("worst", "Minimum gain", None, 13, [0, 5, 10]),
+            ("worst", "Minimum access gain", None, 13, [0, 5, 10]),
         ]
     ):
         x = 86 + 137 * j
@@ -292,7 +293,7 @@ def effects():
                 b.text(x + 124, Y, f"{v:.2f}", 8, col, "bold", "right")
     b.text(0, 9, "Scenario", 8.5, INK, "bold")
     b.text(0, 26, "PPO weight", 7.2, SUB)
-    for i, label in enumerate(["Base", "Price +25%", "Activity"]):
+    for i, label in enumerate(["Base", "Price +25%", "NHS pattern"]):
         y = 53 + 43 * i
         b.text(2, y + 8, label, 7.4, INK, "bold")
         b.text(73, y, "0.25", 7.3, TEAL, "bold", "right")
@@ -313,7 +314,7 @@ def trajectory():
     for method, c, l, style, offset in [
         ("w0", INK, "PPO 0", "--", 0),
         ("w0.25", TEAL, "PPO 0.25", "-", 3),
-        ("worst", RUST, "Lowest first", ":", -3),
+        ("worst", RUST, "Priority rule", ":", -3),
     ]:
         vals = np.array([float(r["access_C"]) for r in tab if r["method"] == method]).reshape(
             -1, 20
@@ -325,8 +326,8 @@ def trajectory():
         a.plot(q, m, c=c, ls=style, lw=1.6)
         y = 18 + (93 - m[-1]) * 2.5
         b.line(170, y, 177, y - offset, c, 0.75)
-        b.text(180, y - offset, l, 7.1, c, "bold")
-    b.text(96, 131, "Quarter", 7.2, SUB, ha="center")
+        b.text(180, y - offset, l, 7.5, c, "bold")
+    b.text(96, 131, "Service quarter", 7.2, SUB, ha="center")
     b.save("trajectory")
 
 

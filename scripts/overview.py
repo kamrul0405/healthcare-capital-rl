@@ -18,7 +18,7 @@ def overview():
     b.rect(0, 0, 640, 132, INK)
     t(34, 26, "HEALTHCARE SYSTEMS ENGINEERING", 9, mint, "bold")
     t(606, 26, "SIMULATION    /    20 QUARTERS", 8.5, "white", ha="right")
-    t(33, 68, "The price of closing the gap", 42, "white", "bold", serif=True)
+    t(33, 68, "The price of closing the gap", 43, "white", "bold")
     t(
         35,
         109,
@@ -27,7 +27,7 @@ def overview():
         "white",
     )
     t(34, 161, "01", 11, TEAL, "bold")
-    t(60, 161, "One region gains at the expense of three others", 16, INK, "bold")
+    t(60, 161, "Improving access in Region C reduces service elsewhere", 16, INK, "bold")
     t(
         34,
         185,
@@ -35,7 +35,7 @@ def overview():
         10,
         SUB,
     )
-    t(34, 201, "A penalty on unequal access shifts most of the capital to C.", 10, SUB)
+    t(34, 201, "Penalising the access gap raises C’s share of capital and reduces its unmet demand.", 10, SUB)
 
     data = read(S / "quarterly.csv")
 
@@ -61,7 +61,7 @@ def overview():
     tops = np.array([266.0, 266.0])
     for j, label in enumerate("ABCD"):
         color = REG[j]
-        bot = tops + 1.35 * shares[:, j]
+        bot = tops + 1.24 * shares[:, j]
         u, v = tops
         r, s = bot
         path = Path(
@@ -105,7 +105,7 @@ def overview():
     t(
         34,
         427,
-        f"Gap down {primary['gap']:.2f} pp  /  Coverage down {-primary['coverage']:.2f} pp",
+        f"Access gap down {primary['gap']:.2f} pp  /  Coverage down {-primary['coverage']:.2f} pp",
         9,
         INK,
         "bold",
@@ -113,18 +113,18 @@ def overview():
     t(34, 441, "128 matched paths and five training seeds.", 8.7, SUB)
     b.line(34, 455, 606, 455, INK, 0.85)
     t(34, 480, "02", 11, TEAL, "bold")
-    t(60, 480, "The coverage effect reverses when prices converge", 15, INK, "bold")
+    t(60, 480, "Equalising regional price medians reverses the coverage loss", 15, INK, "bold")
     t(
         34,
         504,
-        "On 256 new paths, we remove persistent regional price differences while preserving expected",
+        "On 256 new paths, we removed persistent regional price differences while preserving expected",
         10,
         SUB,
     )
     t(
         34,
         520,
-        "purchasing power under equal spending. Quarterly price shocks continue in every region.",
+        "purchasing power for an equal split of the budget. Regional prices still varied each quarter.",
         10,
         SUB,
     )
@@ -176,11 +176,11 @@ def overview():
         visits = [value(case, k, "added_visits") for k in ("w0", "w0.25")]
         t(x, 747, label, 10, SUB, "bold")
         t(x, 776, f"{visits[0]:.0f}  →  {visits[1]:.0f}", 21, INK, "bold")
-        t(x + 139, 777, "extra appointments", 9.5, TEAL, "bold")
+        t(x + 110, 777, "extra appointments", 9.5, TEAL, "bold")
     t(
         34,
         797,
-        "Standard to equity PPO, relative to buying no new equipment over five years.",
+        "Each pair compares standard PPO with equity PPO. Extra appointments are measured against five years without purchases.",
         8.8,
         SUB,
     )
@@ -194,7 +194,7 @@ def overview():
     t(
         34,
         845,
-        "Synthetic outpatient regions. Source data in results/study and results/prices. Algorithm adapted from Schulman et al. (2017).",
+        "Four synthetic regions. Data from results/study and results/prices. Algorithm from Schulman et al. (2017).",
         8.25,
         SUB,
     )

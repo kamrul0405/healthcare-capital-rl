@@ -44,19 +44,19 @@ L 177 56.213499
 " clip-path="url(#p5903340850)" style="fill: none; stroke: #bc4b24; stroke-width: 0.75; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="1" y="8.17625" transform="rotate(-0 1 8.17625)">Demand served in Region C (%)</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="1" y="8.032938" transform="rotate(-0 1 8.032938)">Demand served in Region C (%)</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 7.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="180" y="99.638347" transform="rotate(-0 180 99.638347)">PPO 0</text>
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="180" y="99.528351" transform="rotate(-0 180 99.528351)">PPO 0</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 7.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="180" y="41.043709" transform="rotate(-0 180 41.043709)">PPO 0.25</text>
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="180" y="40.933713" transform="rotate(-0 180 40.933713)">PPO 0.25</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 7.1px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #bc4b24" x="180" y="58.172655" transform="rotate(-0 180 58.172655)">Lowest first</text>
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #bc4b24" x="180" y="58.119378" transform="rotate(-0 180 58.119378)">Priority rule</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="96" y="132.98675" transform="rotate(-0 96 132.98675)">Quarter</text>
+    <text style="font-size: 7.92px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="96" y="132.902656" transform="rotate(-0 96 132.902656)">Service quarter</text>
    </g>
   </g>
   <g id="axes_2">
@@ -72,31 +72,31 @@ z
     <g id="xtick_1">
      <g id="line2d_4"/>
      <g id="text_6">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="23" y="121.970875" transform="rotate(-0 23 121.970875)">1</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="23" y="122.124437" transform="rotate(-0 23 122.124437)">1</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_5"/>
      <g id="text_7">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="53.947368" y="121.970875" transform="rotate(-0 53.947368 121.970875)">5</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="53.947368" y="122.124437" transform="rotate(-0 53.947368 122.124437)">5</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_6"/>
      <g id="text_8">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="92.631579" y="121.970875" transform="rotate(-0 92.631579 121.970875)">10</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="92.631579" y="122.124437" transform="rotate(-0 92.631579 122.124437)">10</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_7"/>
      <g id="text_9">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="131.315789" y="121.970875" transform="rotate(-0 131.315789 121.970875)">15</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="131.315789" y="122.124437" transform="rotate(-0 131.315789 122.124437)">15</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_8"/>
      <g id="text_10">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="170" y="121.970875" transform="rotate(-0 170 121.970875)">20</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="170" y="122.124437" transform="rotate(-0 170 122.124437)">20</text>
      </g>
     </g>
    </g>
@@ -109,7 +109,7 @@ L 170 100.5
      </g>
      <g id="line2d_10"/>
      <g id="text_11">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #445b71" x="19.5" y="103.235437" transform="rotate(-0 19.5 103.235437)">60</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #445b71" x="19.5" y="103.312219" transform="rotate(-0 19.5 103.312219)">60</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -120,7 +120,7 @@ L 170 75.5
      </g>
      <g id="line2d_12"/>
      <g id="text_12">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #445b71" x="19.5" y="78.235437" transform="rotate(-0 19.5 78.235437)">70</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #445b71" x="19.5" y="78.312219" transform="rotate(-0 19.5 78.312219)">70</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -131,7 +131,7 @@ L 170 50.5
      </g>
      <g id="line2d_14"/>
      <g id="text_13">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #445b71" x="19.5" y="53.235437" transform="rotate(-0 19.5 53.235437)">80</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #445b71" x="19.5" y="53.312219" transform="rotate(-0 19.5 53.312219)">80</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -142,7 +142,7 @@ L 170 25.5
      </g>
      <g id="line2d_16"/>
      <g id="text_14">
-      <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #445b71" x="19.5" y="28.235437" transform="rotate(-0 19.5 28.235437)">90</text>
+      <text style="font-size: 8.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #445b71" x="19.5" y="28.312219" transform="rotate(-0 19.5 28.312219)">90</text>
      </g>
     </g>
    </g>

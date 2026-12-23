@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 import numpy as np
+from typography import FAMILY
 import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
@@ -17,7 +18,7 @@ figs = Path("figures/study")
 figs.mkdir(exist_ok=True, parents=True)
 seeds, prices = cfg["seeds"], cfg["price_multipliers"]
 navy,muted,teal,purple,orange,grey = "#1B3244","#546C7C","#00776F","#564F9C","#BC5823","#DCE5EA"
-mpl.rcParams.update({"font.size":8,"font.family":"DejaVu Sans","axes.spines.top":False,
+mpl.rcParams.update({"font.size":8,"font.family":FAMILY,"axes.spines.top":False,
     "axes.spines.right":False,"axes.spines.left":False,"axes.spines.bottom":False,
     "xtick.major.size":0,"ytick.major.size":0,"xtick.color":muted,"ytick.color":navy,
     "text.color":navy,"axes.labelcolor":navy,"axes.titlecolor":navy,"axes.titleweight":"bold",
@@ -31,8 +32,14 @@ def write(file, names, rows):
 
 
 def export(fig,name):
+    mpl.rcParams["svg.hashsalt"] = "BIOE70077"
     for ext in ("pdf","svg","png"):
-        fig.savefig(figs/f"{name}.{ext}",dpi=200,bbox_inches="tight",pad_inches=.04)
+        md={"CreationDate":None} if ext=="pdf" else {"Date":None} if ext=="svg" else {}
+        fig.savefig(figs/f"{name}.{ext}",dpi=200,bbox_inches="tight",pad_inches=.04,metadata=md)
+        if ext=="svg":
+            svg=figs/f"{name}.svg"
+            lines=svg.read_text(encoding="utf8").splitlines()
+            svg.write_text("".join(line.rstrip() + "\n" for line in lines),encoding="utf8")
     plt.close(fig)
 
 

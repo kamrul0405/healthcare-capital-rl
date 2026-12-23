@@ -39,32 +39,32 @@ z
    <g id="patch_3">
     <path d="M 98 266
 C 170 266 182 266 254 266
-L 254 270.190794
-C 182 270.190794 170 294.428507 98 294.428507
+L 254 269.849322
+C 182 269.849322 170 292.11211 98 292.11211
 z
 " clip-path="url(#p5b802c7ef7)" style="fill: #425d9d"/>
    </g>
    <g id="patch_4">
-    <path d="M 98 301.428507
-C 170 301.428507 182 277.190794 254 277.190794
-L 254 310.380383
-C 182 310.380383 170 340.209688 98 340.209688
+    <path d="M 98 299.11211
+C 170 299.11211 182 276.849322 254 276.849322
+L 254 307.334574
+C 182 307.334574 170 334.733343 98 334.733343
 z
 " clip-path="url(#p5b802c7ef7)" style="fill: #82accd"/>
    </g>
    <g id="patch_5">
-    <path d="M 98 347.209688
-C 170 347.209688 182 317.380383 254 317.380383
-L 254 398.641135
-C 182 398.641135 170 370.52863 98 370.52863
+    <path d="M 98 341.733343
+C 170 341.733343 182 314.334574 254 314.334574
+L 254 388.97408
+C 182 388.97408 170 363.152223 98 363.152223
 z
 " clip-path="url(#p5b802c7ef7)" style="fill: #00877a"/>
    </g>
    <g id="patch_6">
-    <path d="M 98 377.52863
-C 170 377.52863 182 405.641135 254 405.641135
-L 254 422
-C 182 422 170 422 98 422
+    <path d="M 98 370.152223
+C 170 370.152223 182 395.97408 254 395.97408
+L 254 411
+C 182 411 170 411 98 411
 z
 " clip-path="url(#p5b802c7ef7)" style="fill: #d39a4b"/>
    </g>
@@ -250,214 +250,214 @@ L 457.897701 649
 " clip-path="url(#p5b802c7ef7)" style="fill: none; stroke: #00796f; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #9fe4d0" x="34" y="28.483438" transform="rotate(-0 34 28.483438)">HEALTHCARE SYSTEMS ENGINEERING</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #9fe4d0" x="34" y="28.218992" transform="rotate(-0 34 28.218992)">HEALTHCARE SYSTEMS ENGINEERING</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #ffffff" x="606" y="28.345469" transform="rotate(-0 606 28.345469)">SIMULATION    /    20 QUARTERS</text>
+    <text style="font-size: 9.35px; font-family: 'Times New Roman'; text-anchor: end; fill: #ffffff" x="606" y="28.246191" transform="rotate(-0 606 28.246191)">SIMULATION    /    20 QUARTERS</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 42px; font-family: 'STIXGeneral'; text-anchor: start; fill: #ffffff" x="33" y="78.185" transform="rotate(-0 33 78.185)">The price of closing the gap</text>
+    <text style="font-weight: 700; font-size: 43px; font-family: 'Times New Roman'; text-anchor: start; fill: #ffffff" x="33" y="77.933672" transform="rotate(-0 33 77.933672)">The price of closing the gap</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #ffffff" x="35" y="112.31125" transform="rotate(-0 35 112.31125)">Can a fixed investment budget improve access without reducing total care?</text>
+    <text style="font-size: 13.2px; font-family: 'Times New Roman'; text-anchor: start; fill: #ffffff" x="35" y="112.158719" transform="rotate(-0 35 112.158719)">Can a fixed investment budget improve access without reducing total care?</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="34" y="164.035313" transform="rotate(-0 34 164.035313)">01</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="34" y="163.712102" transform="rotate(-0 34 163.712102)">01</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="60" y="165.3525" transform="rotate(-0 60 165.3525)">One region gains at the expense of three others</text>
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="60" y="164.69625" transform="rotate(-0 60 164.69625)">Improving access in Region C reduces service elsewhere</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="187.759375" transform="rotate(-0 34 187.759375)">Region C starts with the least capacity relative to demand and the highest equipment price.</text>
+    <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="187.632266" transform="rotate(-0 34 187.632266)">Region C starts with the least capacity relative to demand and the highest equipment price.</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="203.759375" transform="rotate(-0 34 203.759375)">A penalty on unequal access shifts most of the capital to C.</text>
+    <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="203.632266" transform="rotate(-0 34 203.632266)">Penalising the access gap raises C’s share of capital and reduces its unmet demand.</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="233.035313" transform="rotate(-0 34 233.035313)">Share of investment</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="232.712102" transform="rotate(-0 34 232.712102)">Share of investment</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="358" y="232.992344" transform="rotate(-0 358 232.992344)">Regional demand served</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="358" y="232.795289" transform="rotate(-0 358 232.795289)">Regional demand served</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="252.483438" transform="rotate(-0 34 252.483438)">Standard PPO</text>
+    <text style="font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="252.37832" transform="rotate(-0 34 252.37832)">Standard PPO</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796f" x="320" y="252.448281" transform="rotate(-0 320 252.448281)">Equity PPO</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: end; fill: #00796f" x="320" y="252.287055" transform="rotate(-0 320 252.287055)">Equity PPO</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="358" y="252.483438" transform="rotate(-0 358 252.483438)">Standard to equity PPO (%)</text>
+    <text style="font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="358" y="252.369039" transform="rotate(-0 358 252.369039)">Standard to equity PPO (%)</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #445b71" x="606" y="252.483438" transform="rotate(-0 606 252.483438)">Change</text>
+    <text style="font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: end; fill: #445b71" x="606" y="252.369039" transform="rotate(-0 606 252.369039)">Change</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="91" y="282.973628" transform="rotate(-0 91 282.973628)">A  21.1%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="91" y="281.521602" transform="rotate(-0 91 281.521602)">A  21.1%</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="261" y="270.854772" transform="rotate(-0 261 270.854772)">A  3.1%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="261" y="270.390208" transform="rotate(-0 261 270.390208)">A  3.1%</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="91" y="323.578472" transform="rotate(-0 91 323.578472)">B  28.7%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="91" y="319.388273" transform="rotate(-0 91 319.388273)">B  28.7%</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="261" y="296.544964" transform="rotate(-0 261 296.544964)">B  24.6%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="261" y="294.557495" transform="rotate(-0 261 294.557495)">B  24.6%</text>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796f" x="91" y="361.628534" transform="rotate(-0 91 361.628534)">C  17.3%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: end; fill: #00796f" x="91" y="354.90833" transform="rotate(-0 91 354.90833)">C  17.3%</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="261" y="360.770134" transform="rotate(-0 261 360.770134)">C  60.2%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="261" y="354.119874" transform="rotate(-0 261 354.119874)">C  60.2%</text>
    </g>
    <g id="text_21">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="91" y="402.52369" transform="rotate(-0 91 402.52369)">D  32.9%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="91" y="393.041658" transform="rotate(-0 91 393.041658)">D  32.9%</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="261" y="416.579943" transform="rotate(-0 261 416.579943)">D  12.1%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="261" y="405.952587" transform="rotate(-0 261 405.952587)">D  12.1%</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="390" y="418.2075" transform="rotate(-0 390 418.2075)">60</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="390" y="418.114062" transform="rotate(-0 390 418.114062)">60</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="425.5" y="418.2075" transform="rotate(-0 425.5 418.2075)">70</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="425.5" y="418.114062" transform="rotate(-0 425.5 418.114062)">70</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="461" y="418.2075" transform="rotate(-0 461 418.2075)">80</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="461" y="418.114062" transform="rotate(-0 461 418.114062)">80</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="496.5" y="418.2075" transform="rotate(-0 496.5 418.2075)">90</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="496.5" y="418.114062" transform="rotate(-0 496.5 418.114062)">90</text>
    </g>
    <g id="text_27">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="532" y="418.2075" transform="rotate(-0 532 418.2075)">100</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="532" y="418.114062" transform="rotate(-0 532 418.114062)">100</text>
    </g>
    <g id="text_28">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="367" y="282.759375" transform="rotate(-0 367 282.759375)">A</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="367" y="282.465547" transform="rotate(-0 367 282.465547)">A</text>
    </g>
    <g id="text_29">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="606" y="283.035313" transform="rotate(-0 606 283.035313)">−4.7 pp</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="606" y="282.794344" transform="rotate(-0 606 282.794344)">−4.7 pp</text>
    </g>
    <g id="text_30">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="367" y="318.759375" transform="rotate(-0 367 318.759375)">B</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="367" y="318.465547" transform="rotate(-0 367 318.465547)">B</text>
    </g>
    <g id="text_31">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="606" y="319.035313" transform="rotate(-0 606 319.035313)">−2.5 pp</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="606" y="318.794344" transform="rotate(-0 606 318.794344)">−2.5 pp</text>
    </g>
    <g id="text_32">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="367" y="354.759375" transform="rotate(-0 367 354.759375)">C</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="367" y="354.465547" transform="rotate(-0 367 354.465547)">C</text>
    </g>
    <g id="text_33">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796f" x="606" y="355.035312" transform="rotate(-0 606 355.035312)">+14.2 pp</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #00796f" x="606" y="354.794344" transform="rotate(-0 606 354.794344)">+14.2 pp</text>
    </g>
    <g id="text_34">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="367" y="390.759375" transform="rotate(-0 367 390.759375)">D</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="367" y="390.465547" transform="rotate(-0 367 390.465547)">D</text>
    </g>
    <g id="text_35">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="606" y="391.035312" transform="rotate(-0 606 391.035312)">−5.4 pp</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="606" y="390.794344" transform="rotate(-0 606 390.794344)">−5.4 pp</text>
    </g>
    <g id="text_36">
-    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="405" y="437.317875" transform="rotate(-0 405 437.317875)">Standard</text>
+    <text style="font-size: 9.24px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="405" y="437.219766" transform="rotate(-0 405 437.219766)">Standard</text>
    </g>
    <g id="text_37">
-    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="483" y="437.317875" transform="rotate(-0 483 437.317875)">Equity</text>
+    <text style="font-size: 9.24px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="483" y="437.211103" transform="rotate(-0 483 437.211103)">Equity</text>
    </g>
    <g id="text_38">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="429.448281" transform="rotate(-0 34 429.448281)">Gap down 12.57 pp  /  Coverage down 0.94 pp</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="429.283961" transform="rotate(-0 34 429.283961)">Access gap down 12.57 pp  /  Coverage down 0.94 pp</text>
    </g>
    <g id="text_39">
-    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="443.400656" transform="rotate(-0 34 443.400656)">128 matched paths and five training seeds.</text>
+    <text style="font-size: 9.57px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="443.290071" transform="rotate(-0 34 443.290071)">128 matched paths and five training seeds.</text>
    </g>
    <g id="text_40">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="34" y="483.035312" transform="rotate(-0 34 483.035312)">02</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="34" y="482.712102" transform="rotate(-0 34 482.712102)">02</text>
    </g>
    <g id="text_41">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="60" y="484.080469" transform="rotate(-0 60 484.080469)">The coverage effect reverses when prices converge</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="60" y="483.465234" transform="rotate(-0 60 483.465234)">Equalising regional price medians reverses the coverage loss</text>
    </g>
    <g id="text_42">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="506.759375" transform="rotate(-0 34 506.759375)">On 256 new paths, we remove persistent regional price differences while preserving expected</text>
+    <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="506.632266" transform="rotate(-0 34 506.632266)">On 256 new paths, we removed persistent regional price differences while preserving expected</text>
    </g>
    <g id="text_43">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="522.759375" transform="rotate(-0 34 522.759375)">purchasing power under equal spending. Quarterly price shocks continue in every region.</text>
+    <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="522.632266" transform="rotate(-0 34 522.632266)">purchasing power for an equal split of the budget. Regional prices still varied each quarter.</text>
    </g>
    <g id="text_44">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="550.483438" transform="rotate(-0 34 550.483438)">Equipment prices</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="550.296336" transform="rotate(-0 34 550.296336)">Equipment prices</text>
    </g>
    <g id="text_45">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="260" y="550.448281" transform="rotate(-0 260 550.448281)">Change in coverage (pp)</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="260" y="550.287055" transform="rotate(-0 260 550.287055)">Change in coverage (pp)</text>
    </g>
    <g id="text_46">
-    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #142c45" x="606" y="550.483438" transform="rotate(-0 606 550.483438)">Mean and 95% interval</text>
+    <text style="font-weight: 700; font-size: 9.9px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="606" y="550.218992" transform="rotate(-0 606 550.218992)">Mean and 95% interval</text>
    </g>
    <g id="text_47">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="257" y="677.2075" transform="rotate(-0 257 677.2075)">−1.25</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="257" y="677.114063" transform="rotate(-0 257 677.114063)">−1.25</text>
    </g>
    <g id="text_48">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="293.25" y="677.2075" transform="rotate(-0 293.25 677.2075)">−1</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="293.25" y="677.114063" transform="rotate(-0 293.25 677.114063)">−1</text>
    </g>
    <g id="text_49">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="329.5" y="677.2075" transform="rotate(-0 329.5 677.2075)">−0.75</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="329.5" y="677.114063" transform="rotate(-0 329.5 677.114063)">−0.75</text>
    </g>
    <g id="text_50">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="365.75" y="677.2075" transform="rotate(-0 365.75 677.2075)">−0.5</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="365.75" y="677.114063" transform="rotate(-0 365.75 677.114063)">−0.5</text>
    </g>
    <g id="text_51">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="402" y="677.2075" transform="rotate(-0 402 677.2075)">−0.25</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="402" y="677.114063" transform="rotate(-0 402 677.114063)">−0.25</text>
    </g>
    <g id="text_52">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="438.25" y="677.2075" transform="rotate(-0 438.25 677.2075)">0</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="438.25" y="677.114063" transform="rotate(-0 438.25 677.114063)">0</text>
    </g>
    <g id="text_53">
-    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #445b71" x="474.5" y="677.2075" transform="rotate(-0 474.5 677.2075)">0.25</text>
+    <text style="font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="474.5" y="677.114063" transform="rotate(-0 474.5 677.114063)">0.25</text>
    </g>
    <g id="text_54">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="579.720312" transform="rotate(-0 34 579.720312)">Regional medians</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="579.541172" transform="rotate(-0 34 579.541172)">Regional medians</text>
    </g>
    <g id="text_55">
-    <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #bc4b24" x="606" y="579.593813" transform="rotate(-0 606 579.593813)">−0.96   [−1.25, −0.67]</text>
+    <text style="font-weight: 700; font-size: 10.34px; font-family: 'Times New Roman'; text-anchor: end; fill: #bc4b24" x="606" y="579.317614" transform="rotate(-0 606 579.317614)">−0.96   [−1.25, −0.67]</text>
    </g>
    <g id="text_56">
-    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="615.759375" transform="rotate(-0 34 615.759375)">Same orders, common median</text>
+    <text style="font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="615.642578" transform="rotate(-0 34 615.642578)">Same orders, common median</text>
    </g>
    <g id="text_57">
-    <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796f" x="606" y="615.593813" transform="rotate(-0 606 615.593813)">+0.13   [+0.10, +0.16]</text>
+    <text style="font-weight: 700; font-size: 10.34px; font-family: 'Times New Roman'; text-anchor: end; fill: #00796f" x="606" y="615.317614" transform="rotate(-0 606 615.317614)">+0.13   [+0.10, +0.16]</text>
    </g>
    <g id="text_58">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="651.759375" transform="rotate(-0 34 651.759375)">Retrained, common median</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="651.465547" transform="rotate(-0 34 651.465547)">Retrained, common median</text>
    </g>
    <g id="text_59">
-    <text style="font-weight: 700; font-size: 9.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #00796f" x="606" y="651.593813" transform="rotate(-0 606 651.593813)">+0.10   [+0.07, +0.14]</text>
+    <text style="font-weight: 700; font-size: 10.34px; font-family: 'Times New Roman'; text-anchor: end; fill: #00796f" x="606" y="651.317614" transform="rotate(-0 606 651.317614)">+0.10   [+0.07, +0.14]</text>
    </g>
    <g id="text_60">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="34" y="723.035313" transform="rotate(-0 34 723.035313)">03</text>
+    <text style="font-weight: 700; font-size: 12.1px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="34" y="722.712102" transform="rotate(-0 34 722.712102)">03</text>
    </g>
    <g id="text_61">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="60" y="724.080469" transform="rotate(-0 60 724.080469)">What 60 capital units bought</text>
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="60" y="723.465234" transform="rotate(-0 60 723.465234)">What 60 capital units bought</text>
    </g>
    <g id="text_62">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="749.720312" transform="rotate(-0 34 749.720312)">Regional medians</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="749.541172" transform="rotate(-0 34 749.541172)">Regional medians</text>
    </g>
    <g id="text_63">
-    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="34" y="781.794688" transform="rotate(-0 34 781.794688)">601  →  517</text>
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="34" y="780.706953" transform="rotate(-0 34 780.706953)">601  →  517</text>
    </g>
    <g id="text_64">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="173" y="779.621406" transform="rotate(-0 173 779.621406)">extra appointments</text>
+    <text style="font-weight: 700; font-size: 10.45px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="144" y="779.42391" transform="rotate(-0 144 779.42391)">extra appointments</text>
    </g>
    <g id="text_65">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="329" y="749.759375" transform="rotate(-0 329 749.759375)">Common median</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="329" y="749.465547" transform="rotate(-0 329 749.465547)">Common median</text>
    </g>
    <g id="text_66">
-    <text style="font-weight: 700; font-size: 21px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142c45" x="329" y="781.794688" transform="rotate(-0 329 781.794688)">601  →  610</text>
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="329" y="780.706953" transform="rotate(-0 329 780.706953)">601  →  610</text>
    </g>
    <g id="text_67">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796f" x="468" y="779.621406" transform="rotate(-0 468 779.621406)">extra appointments</text>
+    <text style="font-weight: 700; font-size: 10.45px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="439" y="779.42391" transform="rotate(-0 439 779.42391)">extra appointments</text>
    </g>
    <g id="text_68">
-    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="799.42825" transform="rotate(-0 34 799.42825)">Standard to equity PPO, relative to buying no new equipment over five years.</text>
+    <text style="font-size: 9.68px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="799.316394" transform="rotate(-0 34 799.316394)">Each pair compares standard PPO with equity PPO. Extra appointments are measured against five years without purchases.</text>
    </g>
    <g id="text_69">
-    <text style="font-size: 8.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="829.276484" transform="rotate(-0 34 829.276484)">PPO = proximal policy optimisation. Equity weight 0.25 versus 0. Intervals pair five training seeds. pp = percentage points.</text>
+    <text style="font-size: 9.075px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="829.171619" transform="rotate(-0 34 829.171619)">PPO = proximal policy optimisation. Equity weight 0.25 versus 0. Intervals pair five training seeds. pp = percentage points.</text>
    </g>
    <g id="text_70">
-    <text style="font-size: 8.25px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #445b71" x="34" y="847.276484" transform="rotate(-0 34 847.276484)">Synthetic outpatient regions. Source data in results/study and results/prices. Algorithm adapted from Schulman et al. (2017).</text>
+    <text style="font-size: 9.075px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="34" y="847.171619" transform="rotate(-0 34 847.171619)">Four synthetic regions. Data from results/study and results/prices. Algorithm from Schulman et al. (2017).</text>
    </g>
    <g id="PathCollection_3">
     <defs>
