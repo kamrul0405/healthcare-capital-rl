@@ -2,22 +2,22 @@
 
 Source: coursework brief v1.0, sections 4–14, and [marking companion](https://script.google.com/macros/s/AKfycbwZUdnN7__GxVSjAGd_NciA_yB9AlMn0d-SA0YiGskZ5dRliZr1Kk_GEuQJbQJZN1f6/exec). Items below are evidence checks, not predicted marks.
 
-|Criterion (20 each)|Evidence at pilot stage|Outstanding for submission|
+|Criterion (20 each)|Evidence in the current study|Outstanding for submission|
 |---|---|---|
-|Question and contribution|Specific penalty contrast, testable coverage and gap endpoints, observed baseline disparity|Justify weights with a sensitivity study, define an acceptable loss before new evaluation, confirm original contribution and scope with student|
-|Method and literature|PPO source, implementation, access and allocation literature, dynamics and update in study.md|Extend thematic review, explain every equation, justify synthetic assumptions or calibrate with licensed open data|
-|Baseline and experimental design|Five seeds per method, identical budgets, no tuning, common paths, frozen evaluation, scaled learning curves and compute|Check upstream metric aggregation and benchmark version, test a stronger shortfall-based rule, use fresh evaluation paths and archive clean-install proof|
-|Results, analysis and discussion|Paired intervals, lowest access, coverage, price stress, seed outlier and simple competitor|Test competing explanations including reward scale, changing region identity and horizon effects, compare with literature, quantify scenario sensitivity|
-|Writing and reproducibility|Raw logs, script-generated PDF/SVG, tables, README, tests, versions and licence|Complete private paper, independent rerun, inspect printed column width, final repository tag, supplementary ZIP and login-free access|
+|Question and contribution|Pilot disparity motivates the fixed gap and coverage criteria in protocol.md. Weight sensitivity and practical controls are explicit.|Student should review and defend thresholds and scope.|
+|Method and literature|Schulman Figure 3, PPO update, CleanRL trainer, access and allocation literature, NHS data notes and equations in private draft.|Review literature interpretation, economic assumptions and attribution.|
+|Baseline and design|Reduced direct comparison to four published plot readings, five new paired seeds, 128 paths, matched training budgets, fresh tests and measured compute.|Explicitly retain environment, learning-rate and smoothing differences. No full-horizon claim.|
+|Results and discussion|Intervals, priority and shortfall controls, regional analysis, prices, supplementary workload and fixed schedules. Joint target unresolved.|Student review of conclusions, limitations and sensitivity to assumed prices.|
+|Writing and reproducibility|Seven-page draft, scripts, source readings, raw logs, environment replay and compact actors.|Private author details, student review, final matched revision, ZIP and login-free code access.|
 
 ## Section 4 mandatory items
 
 - [x] Source paper, repository, starting revision and licence documented.
 - [x] Question, inherited baseline and separate contribution defined.
 - [x] Scaled reproduction with reduced budget justified and deviations recorded.
-- [x] Matched pilot comparison, numeric outcomes and policy traces.
+- [x] Matched experiment, numeric outcomes and policy traces.
 - [x] Initial critical interpretation and limitations.
-- [ ] Complete 6–12 page two-column paper, including references, figures and captions.
+- [ ] Approve and finalise 6–12 page two-column paper, including references, figures and captions.
 - [ ] Matching supplementary folder and final public code revision. Keep paper private until marked.
 
 ## Section 9 layout order
@@ -41,3 +41,4 @@ Source: coursework brief v1.0, sections 4–14, and [marking companion](https://
 ## Release gate
 
 Generate FirstName_LastName.pdf and FirstName_LastName_supplementary.zip from the reviewed version. Confirm Canvas deadline and amendments, disclosure, clean install, regeneration, external readability and repository access without login from deadline until marks return. Never upload the paper to the repository before marking.
+
