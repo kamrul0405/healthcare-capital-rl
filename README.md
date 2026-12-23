@@ -1,50 +1,72 @@
-# Equity-aware PPO for regional outpatient investment
+# Equipment prices and equitable outpatient investment with proximal policy optimisation
 
 **BIOE70077 · working analysis · December 2026**
 
-Does penalising the gap between regional service rates narrow that gap by more than five percentage points while keeping the loss in overall coverage below one point? All policies receive the same capital. The test concerns appointments delivered, not actual clinical effects.
+Does penalising the gap between regional service rates narrow that gap by more than five percentage points while keeping the loss in overall coverage below one point? All policies receive the same capital. The study counts appointments in four synthetic regions. It cannot measure clinical benefit.
 
 **Primary source.** J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347v2), arXiv:1707.06347v2 (2017), sections 6.1–6.2, Figure 3 and Table 3. The brief permits arXiv. The replication covers the PPO (Clip) InvertedPendulum trace. The publication describing the implementation is [Huang et al., JMLR 23(274), 1–18, 2022](https://www.jmlr.org/papers/v23/21-1342.html). Unmodified [CleanRL trainer at fe8d8a0](https://github.com/vwxyzjn/cleanrl/blob/fe8d8a03c41a7ef5b523e2e354bd01c363e786bb/cleanrl/ppo_continuous_action.py) and [MIT licence and notices](vendor/LICENSE). The study transfers the algorithm, not trained parameters. The synthetic simulator, delayed installation, equity objective, heuristics and analyses are project-specific.
 
 [Protocol before fitting](docs/protocol.md) · [Methods and limitations](docs/methods.md) · [Assessment audit](docs/rubric.md) · [Open-data provenance](data/README.md) · [Earlier pilot](docs/study.md)
 
-![Replication and source readings](figures/study/replication.png)
+## Main assessment question
+
+![Capital shifts towards Region C, changing demand served in each region](figures/journal/allocation.png)
+
+Region C received 60.2% of the budget with the moderate penalty, compared with 17.3% without it. Its mean fulfilment rose by 14.2 percentage points (pp). Service fell in the three other regions. Read the ribbons at their endpoints. They show the same regions under two policies.
+
+[Graphical abstract (PDF)](figures/journal/overview.pdf) · [Decision model](figures/journal/decision.pdf) · [Region C through time](figures/journal/trajectory.pdf)
+
+### Reproducing one published result
+
+![Replication and source readings](figures/journal/replication.png)
 
 The local five-seed mean over the final 100 episodes was 987.94. At 32,768 steps all local curves reached 1,000 within the last 4,096-step bin, compared with about 296 on the published line. Only the rise towards near-ceiling returns is replicated. The implementation, simulator version and time budget differ. Original markers are from the plotted line, not author-provided raw observations.
 
-![Paired regional effects](figures/study/effects.png)
+### Primary test on 128 shared paths
+
+![Paired regional effects with thresholds and paired intervals](figures/journal/effects.png)
 
 At base prices the moderate policy reduced the gap by 12.57 pp (95% interval 10.61–14.53) but cost 0.94 pp of coverage (0.67–1.22). The joint criterion was not met. A simple lowest-ratio rule had a 1.02 pp smaller gap than moderate PPO (0.49–1.56). Results are conditional on the synthetic model and test paths.
 
-## Quick verification
+### Why prices matter
 
-Use Windows and Python 3.11.9. Run these commands from the root of a fresh clone or the supplementary folder. No personal data, GPU, cloud training or API key is needed. All evaluation inputs ship with the code. The stable environment below was tested separately from the original training installation described in [environment notes](docs/environment.md).
+The [separate protocol](docs/price-protocol.md) uses ten additional fits and 256 fresh paths. We changed the regional price medians to their harmonic mean. This keeps expected purchasing power under equal allocation fixed. Quarterly price shocks remain. Reported intervals pair five training seeds and condition on the test paths.
+
+|Price experiment|Change in coverage (pp)|Reduction in regional gap (pp)|Change in five-year appointments|
+|---|---:|---:|---:|
+|Original medians|−0.96 [−1.25, −0.67]|12.65 [10.70, 14.61]|−84.1 [−109.2, −58.9]|
+|Original orders repriced|+0.13 [0.10, 0.16]|10.22 [8.74, 11.70]|+10.6 [7.5, 13.7]|
+|Common median and retraining|+0.10 [0.07, 0.14]|7.75 [5.70, 9.80]|+8.6 [5.9, 11.3]|
+
+The difference in the coverage cost was 1.06 pp [0.79, 1.34]. At regional prices the equity policy supplied 102.9 fewer slots, of which 18.8 would have gone unused. At a common median after retraining, it supplied 2.6 more and left 6.0 fewer idle. This is an accounting identity for simulated visits. The price sweep is exploratory. Its zero crossing measures convergence in purchasing power, never a discount to negotiate.
+
+![How the price structure changes coverage costs and the net contribution required to recover capital](figures/journal/price.png)
+
+Capital recovery uses the additional appointments above a no-purchase path with depreciating inherited equipment. At a hypothetical annual discount rate of 4%, the required contribution per 100 extra appointments rose from 10.41 to 12.11 capital units under regional medians. At the common median it fell from 10.40 to 10.25. The model has no real-world currency, clinical outcomes or operating cost estimates. See [table and figure provenance](docs/methods.md) and [numeric contrasts](results/prices/contrasts.csv).
+
+## Check the evidence without training
+
+Tested on Windows with Python 3.11.9. Run in the project root. No GPU, external data download or PyTorch installation is needed to replay the evidence. Installation requires package access. Verification runs offline in a temporary folder and leaves the original logs untouched.
 
 ~~~powershell
 python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements-replay.txt
+.\.venv\Scripts\python -m pip install -r requirements-analysis.txt
 .\.venv\Scripts\python -m pip check
-.\.venv\Scripts\python -m unittest discover -s tests
-.\.venv\Scripts\python scripts/study.py
-.\.venv\Scripts\python scripts/trajectory.py
+.\.venv\Scripts\python scripts/verify.py
 ~~~
 
-The last two steps use raw logs and traces, producing Figures 1–4 and CSV tables. To regenerate the paired traces and additional diagnostics from compact saved actors, run the following in order. This replaces the derived files in your working copy.
-
-~~~powershell
-.\.venv\Scripts\python -m src.evaluate
-.\.venv\Scripts\python -m src.feedback
-.\.venv\Scripts\python -m src.replay
-.\.venv\Scripts\python scripts/study.py
-.\.venv\Scripts\python scripts/trajectory.py
-~~~
+- **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10 seconds here. The actor test is skipped. The ZIP excludes fitted weights and the paper.
+- **Full Git clone.** Run git clone https://github.com/kamrul0405/healthcare-capital-rl.git and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This takes about 19 seconds, including 16 tests. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The study and pilot graphics from earlier revisions remain separate.
 
 ## Training from scratch
 
-Use a separate fresh copy without results/study/raw. Keep the original evidence untouched. The following makes that copy from the repository root in PowerShell. Choose an unused destination. Run the analysis commands shown below inside the new folder. A job with matching metadata is skipped on resume.
+Install the training packages in the virtual environment and use a separate fresh copy without any prior fits. Keep the original evidence untouched. The following makes that copy from the repository root in PowerShell. Choose an unused destination. Run the analysis commands shown below inside the new folder. A job with matching metadata is skipped on resume.
 
 ~~~powershell
 $python = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $python -m pip install -r requirements-replay.txt
+& $python -m pip check
 New-Item -ItemType Directory ../allocation-rerun -ErrorAction Stop
 Copy-Item -Recurse src,vendor,configs,scripts,data,tests ../allocation-rerun
 New-Item -ItemType Directory ../allocation-rerun/results/study -Force
@@ -52,13 +74,15 @@ Copy-Item results/study/figure3_reference.csv ../allocation-rerun/results/study/
 Set-Location ../allocation-rerun
 & $python -m src.fit benchmark --workers 2
 & $python -m src.fit health --workers 2
-& $python -m src.evaluate
-& $python -m src.feedback
-& $python scripts/study.py
-& $python scripts/trajectory.py
+& $python -m src.price_fit --workers 2
+& $python scripts/rebuild.py
 ~~~
 
-[Full configuration](configs/study.json). Workers default to one, allow at most three and reduce concurrency when free memory is limited. Close other large programs if memory is tight. The trainer uses one thread per numerical backend. On the Ryzen 7 260 laptop (15.3 GiB usable RAM) five benchmark fits took 138–144 s each and 15 healthcare fits took 64–85 s each. Total measured worker time was 30.2 minutes. Budget about 35–45 minutes sequentially including imports and evaluation, or about 15–25 minutes with two workers. Times vary. Measured peak working set per worker was at most 605 MiB. This excludes the OS and other programs. Allow several GB for packages. The second study results folder is under 20 MB.
+[Main configuration](configs/study.json) · [Price experiment](configs/prices.json) · [Original and stable installations](docs/environment.md)
+
+Both tasks use five seeds (11–15), 2,048-step rollouts, minibatches of 64, 10 epochs, clip width 0.2, initial learning rate 0.0003, gamma 0.99 and GAE lambda 0.95. The benchmark uses 131,072 steps per seed. Each healthcare policy receives 65,536 steps. Regional weights are 0, 0.25 and 2. Common-median weights are 0 and 0.25. See the JSON next to each training log for every trainer argument. The additional stable-build check is described separately in the methods.
+
+On this Ryzen 7 260 laptop with 15.3 GiB usable RAM, the five benchmark fits took 138–144 seconds each, the 15 regional fits 64–85 seconds and the ten common-median fits 50–57 seconds. Total worker time was 39.2 minutes for these 30 fits. Allow approximately 45–55 minutes sequentially or 22–35 minutes with two workers, excluding installation. The largest recorded worker peak was below 605 MiB. Workers use one numerical thread each. The launcher caps concurrency at three and lowers it when memory is limited. Use one worker if other programs occupy most of the RAM. Stable builds may change fitted policies slightly. Always compare paired conditions from the same build.
 
 ## Source checks
 
@@ -73,4 +97,4 @@ For NHS data see the [separate rebuild instructions](data/README.md). For the ex
 
 ## Disclosures
 
-OpenAI Codex (GPT-6, [OpenAI](https://openai.com/codex/)) assisted with planning, literature searches, coding, local experiment execution, graphics, drafting and Git management. The OpenAI tools supplied with Codex included web search and PDF inspection for sources and coursework rules, computer use for browser availability, and the GitHub connector for account identification. Git, Git Credential Manager and GitHub CLI handled repository operations. No human collaboration has been recorded. The student must verify this disclosure and confirm any additional support before submission. Experiment claims come from the included logs and trace analysis. The source-figure readings and NHS aggregate data are labelled separately. This repository excludes the manuscript.
+OpenAI Codex (GPT-6, [OpenAI](https://openai.com/codex/)) assisted with planning, literature searches, coding, local experiment execution, graphics, drafting and Git management. OpenAI supplied each of these tools in [Codex](https://openai.com/codex/). Web search checked sources, the PDF skill guided document inspection and layout checks, Computer Use checked browser availability, and the GitHub connector identified the connected account. Git, Git Credential Manager and GitHub CLI handled repository operations. No human collaboration has been recorded. The student must verify this disclosure and confirm any additional support before submission. Experiment claims come from the included logs and trace analysis. The source-figure readings and NHS aggregate data are labelled separately. This repository excludes the manuscript.
