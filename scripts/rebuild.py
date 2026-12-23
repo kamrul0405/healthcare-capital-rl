@@ -32,12 +32,16 @@ def main():
 
     if not options.figures_only:
         run("-m", "unittest", "discover", "-s", "tests")
-        run("-m", "src.evaluate")
-        run("-m", "src.feedback")
-        if (root / "results/study/stable/w0.25-11.npz").is_file():
-            run("-m", "src.replay")
+        flags = [] if any((root / "results/study/raw").glob("w*.npz")) else ["--traces"]
+        if flags:
+            print("Analysing logged orders without model weights", flush=True)
+        else:
+            run("-m", "src.evaluate")
+        run("-m", "src.feedback", *flags)
+        if (root / "results/study/stable/eval-w0.25-11.npz").is_file():
+            run("-m", "src.replay", *flags)
         run("scripts/study.py")
-        run("-m", "src.prices")
+        run("-m", "src.prices", *flags)
         run("-m", "src.sensitivity")
     run("scripts/journal.py")
     run("scripts/economics.py")

@@ -69,6 +69,10 @@ class PriceStudy(unittest.TestCase):
         np.testing.assert_array_equal(o, p)
         self.assertFalse(np.allclose(cap, alt))
 
+    @unittest.skipUnless(
+        Path("results/study/raw/w0-11.npz").is_file(),
+        "Frozen weights are available in a full Git clone",
+    )
     def test_actor_on_batch(self):
         policy = load_policy(Path("results/study/raw/w0-11.npz"))
         x = np.random.default_rng(0).uniform(size=(7, 13))

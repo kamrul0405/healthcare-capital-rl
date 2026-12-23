@@ -98,7 +98,12 @@ class Sheet:
     def save(self, stem):
         for ext in ("pdf", "svg", "png"):
             md = {"CreationDate": None} if ext == "pdf" else {"Date": None} if ext == "svg" else {}
-            self.fig.savefig(OUT / f"{stem}.{ext}", dpi=320, metadata=md)
+            file = OUT / f"{stem}.{ext}"
+            self.fig.savefig(file, dpi=320, metadata=md)
+            if ext == "svg":
+                # Canonicalise whitespace around line breaks in vector paths.
+                lines = file.read_text(encoding="utf8").splitlines()
+                file.write_text("".join(line.rstrip() + "\n" for line in lines), encoding="utf8")
         plt.close(self.fig)
 
 

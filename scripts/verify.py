@@ -1,0 +1,121 @@
+"""Regenerate the evidence in isolation, then check it against the supplied outputs.
+
+Numerical tolerances allow for small BLAS differences. Image identity is diagnostic
+only, as the PDF renderer and fonts can vary between platforms.
+"""
+
+import csv
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+STUDY = Path("results/study")
+PRICES = Path("results/prices")
+
+
+def generated():
+    for folder in (STUDY, PRICES):
+        for table in (ROOT / folder).glob("*.csv"):
+            if table.name != "figure3_reference.csv":
+                yield table.relative_to(ROOT)
+    if not any((ROOT / STUDY / "raw").glob("w*.npz")):
+        # In the supplementary ZIP the trajectories are inputs. Rebuild the price bank.
+        yield PRICES / "raw/paths.npz"
+        return
+    for prefix, patterns in [
+        (STUDY / "raw", ("eval-*.npz", "shocks.npz", "plan-*.npz", "activity/*.npz")),
+        (PRICES / "raw", ("regional-*.npz", "common-*.npz", "paths.npz")),
+    ]:
+        for pattern in patterns:
+            for trace in (ROOT / prefix).glob(pattern):
+                yield trace.relative_to(ROOT)
+
+
+def check_table(first, second):
+    def rows(file):
+        with file.open(newline="") as f:
+            return list(csv.reader(f))
+
+    actual, expected = rows(first), rows(second)
+    if actual == expected:
+        return True
+    x, y = [], []
+    for i, (a, b) in enumerate(zip(actual, expected, strict=True)):
+        for col, (v, w) in enumerate(zip(a, b, strict=True)):
+            if v != w:
+                try:
+                    x.append(float(v))
+                    y.append(float(w))
+                except ValueError as exc:
+                    raise AssertionError(f"{first.name} row {i + 1} column {col + 1}") from exc
+    np.testing.assert_allclose(x, y, rtol=1e-6, atol=1e-5, err_msg=first.name)
+    return False
+
+
+def check_arrays(first, second):
+    exact = True
+    with np.load(first, allow_pickle=False) as a, np.load(second, allow_pickle=False) as b:
+        if set(a.files) != set(b.files):
+            raise ValueError(f"Field mismatch in {first.name}")
+        for key in a.files:
+            x, y = a[key], b[key]
+            if not np.array_equal(x, y):
+                exact = False
+                np.testing.assert_allclose(
+                    x, y, rtol=1e-6, atol=1e-5, err_msg=f"{first.name}/{key}"
+                )
+    return exact
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Run Python without optimisation to enable the study checks")
+    outputs = set(generated())
+    counts = {"csv": [], "npz": [], "art": []}
+    with tempfile.TemporaryDirectory(prefix="bioe-replay-") as folder:
+        dest = Path(folder)
+        # Only copy inputs. A missing generation step cannot inherit an old answer.
+        for name in ("configs", "data", "src", "scripts", "tests", STUDY, PRICES):
+            for file in (ROOT / name).rglob("*"):
+                rel = file.relative_to(ROOT)
+                if file.is_file() and rel not in outputs and "__pycache__" not in rel.parts:
+                    (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(file, dest / rel)
+        subprocess.run([sys.executable, "scripts/rebuild.py"], cwd=dest, check=True)
+        for rel in sorted(outputs):
+            suffix = rel.suffix[1:]
+            compare = check_table if suffix == "csv" else check_arrays
+            counts[suffix].append(compare(dest / rel, ROOT / rel))
+        for name in (
+            "decision",
+            "replication",
+            "effects",
+            "price",
+            "allocation",
+            "trajectory",
+            "overview",
+        ):
+            for fmt in ("pdf", "svg", "png"):
+                rel = Path("figures/journal") / f"{name}.{fmt}"
+                if not (dest / rel).stat().st_size:
+                    raise ValueError(f"Empty output {rel}")
+                if fmt == "svg":
+                    same = (ROOT / rel).read_text(encoding="utf8") == (dest / rel).read_text(
+                        encoding="utf8"
+                    )
+                else:
+                    same = (ROOT / rel).read_bytes() == (dest / rel).read_bytes()
+                counts["art"].append(same)
+    for tag, flags in counts.items():
+        if not flags:
+            raise ValueError(f"No {tag} files to compare")
+        print(f"{tag}: {len(flags)} checked, {sum(flags)} exact matches")
+
+
+if __name__ == "__main__":
+    main()

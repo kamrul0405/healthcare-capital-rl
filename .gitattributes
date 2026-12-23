@@ -1,0 +1,5 @@
+# Keep fitted parameters in the named Git revision only. The submission ZIP
+# carries the raw training logs and test trajectories for offline analysis.
+results/study/raw/w*.npz export-ignore
+results/study/stable/w*.npz export-ignore
+results/prices/raw/w*.npz export-ignore

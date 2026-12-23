@@ -136,7 +136,7 @@ def account(cap, demand):
     return np.r_[frac.mean(axis=(0, 1)), values.sum(1).mean(0)]
 
 
-def evaluate():
+def evaluate(traces=False):
     known, price, common, demand = paths()
     flat_costs = []
     for m in W:
@@ -164,14 +164,22 @@ def evaluate():
                     continue
                 cost = price if case == "regional" else common
                 folder = ORIGINAL if case == "regional" else RAW
-                if method in W:
+                actor = None
+                schedule = prior if case == "replay" else None
+                if traces and case != "replay":
+                    with np.load(RAW / f"{case}-{name}.npz") as log:
+                        schedule = log["spend"]
+                elif case == "replay":
+                    if prior is None:
+                        raise ValueError("Regional orders required for repricing")
+                elif method in W:
                     actor = load_policy(folder / f"{name}.npz")
                 else:
 
                     def actor(x, method=method):
                         return np.stack([rule(method, r) for r in x])
 
-                cap, orders = simulate(known, cost, actor, prior if case == "replay" else None)
+                cap, orders = simulate(known, cost, actor, schedule)
                 validate(cap, orders, cost)
                 if case == "regional":
                     prior = orders
@@ -179,7 +187,7 @@ def evaluate():
                     np.testing.assert_array_equal(orders, prior)
                 _, vector = report(cap, orders, demand)
                 # Shared exogenous arrays plus all orders suffice to reconstruct capacity.
-                if case != "replay":
+                if not traces and case != "replay":
                     np.savez_compressed(RAW / f"{case}-{name}.npz", spend=orders)
                 if method in W:
                     service.setdefault((case, method), []).append(account(cap, demand))
@@ -237,5 +245,11 @@ def evaluate():
 
 if __name__ == "__main__":
     start = time.perf_counter()
-    evaluate()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--traces", action="store_true", help="Analyse logged orders without fitted weights"
+    )
+    evaluate(parser.parse_args().traces)
     print(f"Wall time {time.perf_counter() - start:.1f}s")
