@@ -95,13 +95,157 @@ def benchmark():
         v=row[3]
         b.plot([0,v],[i,i],color=grey,lw=3)
         b.scatter(v,i,color=teal,s=18,zorder=3)
-        b.text(v-48 if v>440 else v+48,i,f"{v:.1f}",va="center",
-               ha="right" if v>440 else "left",fontsize=7.5,
+        b.text(v-150 if v>440 else v+48,i,f"{v:.2f}",va="center",
+               ha="right" if v>440 else "left",fontsize=7,
                bbox=dict(facecolor="white",edgecolor="none",pad=.2))
     b.set(xlim=(0,1070),ylim=(4.5,-.5),yticks=range(5),yticklabels=[f"Seed {s}" for s in seeds],
           xlabel="Mean return",xticks=[0,500,1000])
     export(fig,"replication")
 
 
+
+methods = ["equal","demand","shortfall","worst","w0","w0.25","w2"]
+labels = ["Equal","Demand","Shortfall","Lowest first","PPO  0","PPO  0.25","PPO  2"]
+names = ["coverage","gap","worst","best","output_per_capital"]
+scenarios = ["base","higher","activity"]
+
+
+def health():
+    costs, rows, detail, effects, regional = [],[],[],[],[]
+    measures = {}
+    for method in methods:
+        train = method in {"w0","w0.25","w2"}
+        for seed in (seeds if train else [0]):
+            stem = f"{method}-{seed}"
+            if train:
+                env = "Invest"+stem.replace(".","p").replace("-","s")+"-v0"
+                _,seconds,mib = verify_run(stem,seed,env,cfg["steps"])
+                costs.append([method,seed,seconds,mib])
+            for scenario in scenarios:
+                folder = raw/"activity" if scenario=="activity" else raw
+                idx = int(scenario=="higher")
+                with np.load(folder/"shocks.npz") as shocks:
+                    np.testing.assert_array_equal(shocks["seeds"],np.arange(*cfg["test_seeds"]))
+                    price = shocks["price"][idx]
+                    demand = shocks["demand"][idx]
+                    np.testing.assert_array_equal(demand[:,:-1],shocks["known_demand"][idx,:,1:])
+                with np.load(folder/f"eval-{stem}.npz") as data:
+                    cap,spend,before = [data[k][idx] for k in ("capacity","spend","before")]
+                assert cap.shape==demand.shape==(128,20,4)
+                np.testing.assert_array_equal(before[:,1:],cap[:,:-1])
+                np.testing.assert_allclose(before[:,0]-np.array(cfg["capacity"]),0)
+                np.testing.assert_allclose(spend.sum(-1),cfg["budget"])
+                np.testing.assert_allclose(cap,before*(1-cfg["depreciation"])+spend/price)
+                assert (spend>0).all() and (spend.max(-1)/spend.min(-1)<=np.exp(4)+1e-7).all()
+                served = np.minimum(cap,demand)
+                rate = 100*served/demand
+                share = 100*spend/cfg["budget"]
+                metrics = np.stack([100*served.sum(-1)/demand.sum(-1),np.ptp(rate,axis=-1),
+                                    rate.min(-1),rate.max(-1),served.sum(-1)/cfg["budget"]],axis=-1)
+                vec = metrics.mean(axis=(0,1))
+                rows.append([scenario,method,seed,*vec])
+                measures.setdefault((scenario,method),[]).append(vec)
+                if scenario=="base":
+                    regional.append([method,seed,*rate.mean((0,1)),*share.mean((0,1))])
+                    for t,(access,allocation) in enumerate(zip(rate.mean(0),share.mean(0)),1):
+                        detail.append([method,seed,t,*access,*allocation])
+    with np.load(raw/"shocks.npz") as b, np.load(raw/"activity"/"shocks.npz") as a:
+        np.testing.assert_array_equal(b["demand"][0],b["demand"][1])
+        np.testing.assert_allclose(b["price"][1],1.25*b["price"][0])
+        np.testing.assert_array_equal(a["price"][0],b["price"][0])
+        q=np.loadtxt("data/echo.csv",delimiter=",",skiprows=1,usecols=2).reshape(4,3).sum(1)
+        np.testing.assert_allclose(a["demand"][0],b["demand"][0]*np.tile(q/q.mean(),5)[None,:,None])
+    contrasts=[]
+    for scenario in scenarios:
+        delta=np.array(measures[scenario,"w0.25"])-np.array(measures[scenario,"worst"])
+        for j,key in enumerate(names):
+            contrasts.append([scenario,key,*ci(delta[:,j])])
+    write("priority.csv","scenario metric moderate_minus_priority low95 high95",contrasts)
+    write("compute.csv","method seed seconds peak_mib",costs)
+    write("outcomes.csv","scenario method seed "+" ".join(names),rows)
+    write("regions.csv","method seed access_A access_B access_C access_D share_A share_B share_C share_D",regional)
+    write("quarterly.csv","method seed quarter access_A access_B access_C access_D share_A share_B share_C share_D",detail)
+    summary=[]
+    for (scenario,method),items in measures.items():
+        x=np.array(items)
+        for j,key in enumerate(names):
+            summary.append([scenario,method,key,*(ci(x[:,j]) if len(x)>1 else (x[0,j],"",""))])
+        if method!="w0":
+            # Positive values mean a benefit on every labelled outcome.
+            delta=(x-np.array(measures[scenario,"w0"]))*[1,-1,1,1,1]
+            for j,key in enumerate(names):
+                effects.append([scenario,method,key,*ci(delta[:,j])])
+    write("summary.csv","scenario method metric mean lower upper",summary)
+    write("effects.csv","scenario method metric benefit low95 high95",effects)
+    print("Health training seconds, peak MiB",np.array([c[2:] for c in costs]).min(0),
+          np.array([c[2:] for c in costs]).max(0))
+    for row in effects:
+        if row[1]=="w0.25" and row[2] in names[:3]:
+            print(row)
+    plot_effects(measures)
+    plot_allocation(regional)
+
+
+def plot_effects(values):
+    fig,axes=plt.subplots(1,3,figsize=(6.94,2.65))
+    fig.subplots_adjust(wspace=.22)
+    for i,(ax,title) in enumerate(zip(axes,["a   Gap reduction","b   Coverage cost","c   Lowest access gain"])):
+        j=[1,0,2][i]
+        ax.set_title(title,pad=11,loc="left")
+        ax.axvline(0,color=grey,lw=1)
+        if i<2:
+            ax.axvline([5,1][i],ls=":",color=muted,lw=1)
+        for k,sc in enumerate(scenarios):
+            for n,(m,color,sym) in enumerate(zip(["w0.25","w2"],[teal,purple],["o","s"])):
+                effect=(np.array(values[sc,m])-values[sc,"w0"])[:,j]*[-1,-1,1][i]
+                mu,lo,hi=ci(effect)
+                y=3*k+n
+                ax.errorbar(mu,y,xerr=hi-mu,fmt=sym,color=color,capsize=2,lw=1.3,ms=4.5)
+            if k<2:
+                ax.axhline(k*3+2,lw=.6,color=grey)
+        ax.set_yticks([.5,3.5,6.5],["Base","Price +25%","Activity"] if not i else [""]*3)
+        ax.set_ylim(7.65,-.65)
+        ax.set_xticks([[0,5,10,15],[0,0.5,1],[0,5,10]][i])
+        ax.set_xlabel("Percentage points")
+        ax.margins(x=.12)
+    handles=[Line2D([],[],color=c,marker=m,ls="none",ms=5) for c,m in [(teal,"o"),(purple,"s")]]
+    handles.append(Line2D([],[],color=muted,ls=":"))
+    fig.legend(handles,["Weight 0.25","Weight 2","Decision threshold"],ncol=3,
+               loc="lower center",bbox_to_anchor=(.5,-.17),frameon=False)
+    export(fig,"effects")
+
+
+def plot_allocation(rows):
+    fig,axes=plt.subplots(1,2,figsize=(6.85,2.75))
+    fig.subplots_adjust(wspace=.18)
+    for k,(ax,title) in enumerate(zip(axes,["a   Capital share (%)","b   Demand served (%)"])):
+        table=np.array([np.mean([x[2:] for x in rows if x[0]==m],axis=0) for m in methods])
+        a=table[:,4:] if k==0 else table[:,:4]
+        widths=np.array([np.std([x[2:] for x in rows if x[0]==m],axis=0,ddof=1)*2.776445105/np.sqrt(5)
+                         if m in ("w0","w0.25","w2") else np.zeros(8) for m in methods])
+        h=widths[:,4:] if k==0 else widths[:,:4]
+        from matplotlib.colors import LinearSegmentedColormap
+        palette=LinearSegmentedColormap.from_list("range",["#F3F7F9","#B5DDD6","#36988F","#004643"])
+        lower,upper=[(0,85),(55,100)][k]
+        ax.imshow(a,cmap=palette,vmin=lower,vmax=upper,aspect="auto",interpolation="nearest")
+        for (y,x),value in np.ndenumerate(a):
+            label=f"{value:.1f}" if y<4 else f"{value:.1f} ± {h[y,x]:.1f}"
+            ax.text(x,y,label,ha="center",va="center",fontsize=7.0,
+                    color="white" if (value-lower)/(upper-lower)>.63 else navy)
+        ax.set_title(title,pad=10,loc="left")
+        ax.set_xticks(range(4),list("ABCD"))
+        ax.xaxis.tick_top()
+        ax.set_yticks(range(7),labels if not k else [""]*7)
+        ax.axhline(3.5,lw=2,color="white")
+    export(fig,"allocation")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark-only",action="store_true")
+    args=parser.parse_args()
     benchmark()
+    if not args.benchmark_only:
+        health()
+
+
