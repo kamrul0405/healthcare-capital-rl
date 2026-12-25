@@ -6,3 +6,4 @@ tensorboard==2.22.0
 matplotlib==3.10.8
 torch==2.12.0.dev20260408+cu128
 psutil==7.2.2
+imageio==2.37.2

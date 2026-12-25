@@ -193,6 +193,13 @@ def main():
         subprocess.run([sys.executable, "-m", "src.stress", "--verify", *flags], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "scripts/stress_figure.py", "--verify"], cwd=ROOT, check=True)
 
+    if (ROOT / "configs/extension.json").is_file():
+        subprocess.run([sys.executable, "-m", "src.random_control", "--verify", "--traces"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-m", "src.planning", "--verify"], cwd=ROOT, check=True)
+        flags = [] if (ROOT / "results/budget/raw/w0-11.npz").is_file() else ["--traces"]
+        subprocess.run([sys.executable, "-m", "src.budget_eval", "--verify", *flags], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/extension_figure.py", "--verify"], cwd=ROOT, check=True)
+
 
 if __name__ == "__main__":
     main()

@@ -1,6 +1,8 @@
-# Equipment prices and equitable outpatient investment with proximal policy optimisation
+# ReinforcementLearningEquityPPO
 
-**BIOE70077 · Healthcare systems engineering**
+**Equipment prices and equitable outpatient investment with proximal policy optimisation**
+
+**BIOE70077 · Reinforcement Learning for Bioengineers**
 
 How much coverage does a health system give up when it invests in the region with the poorest access? In four simulated outpatient regions, an equity penalty reduced the gap in service rates by **12.57 percentage points** and reduced total coverage by **0.94 points**. The uncertainty interval extended above the one-point limit set before training. A simple rule that prioritised the lowest capacity-to-demand ratio achieved a smaller gap at similar coverage.
 
@@ -62,7 +64,7 @@ python -m venv .venv
 ~~~
 
 - **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper. The verifier rejects missing evidence and partial actor sets.
-- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The upgraded verifier adds five regression tests for completeness, table structure and array integrity. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/ReinforcementLearningEquityPPO) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The current suite contains 28 tests, including completeness, table structure, array integrity, stress-path pairing and independent planning controls. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
 - **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
 
 ## Independent frozen-policy stress test (exploratory)
@@ -95,9 +97,55 @@ python -m src.stress --verify --traces
 python scripts/stress_figure.py --verify
 ~~~
 
+## Independent planner and training-budget check
+
+The [follow-up protocol](docs/examiner-extension-protocol.md) defines three separate controls:
+an independent 500-episode random InvertedPendulum policy, a 65-candidate receding-horizon
+model-based planner, and 10 matched longer-budget PPO fits (98,304 instead of 65,536 steps).
+The random policy averaged 6.18 return per episode; the trained original policy's mean
+over the final 100 training episodes was 987.94. These windows are not identical evaluation
+protocols, and the scaled reproduction does not establish superior sample efficiency.
+
+![Independent planning comparator](figures/extension/planning.png)
+
+The model-based planner is given the simulator dynamics and future median parameters,
+but no realised future shocks. In the main experiment moderate-equity PPO has a 0.63 pp
+larger gap than the planner (95% interval 0.09–1.16), with a coverage difference of
+−0.17 pp (−0.38 to 0.04). The strong-penalty PPO has a smaller gap than its corresponding
+planner, at a modest coverage cost. These are measured trade-offs, not an optimal frontier.
+
+![Training-budget comparison](figures/extension/budget.png)
+
+Increasing both matched budgets to 98,304 steps narrowed the moderate policy's own gap
+by 1.13 pp while changing coverage by only +0.02 pp. Standard PPO gained 0.19 pp coverage
+but widened its gap by 2.09 pp. The moderate-versus-standard coverage cost grew from
+0.96 to 1.14 pp, so the original joint thresholds remain unsupported. [Detailed interpretation](docs/examiner-extension-results.md).
+
+[Planner comparisons](results/planning/comparison.csv) |
+[Random control](results/random_control/summary.csv) |
+[Budget sensitivity](results/budget/contrasts.csv)
+
+The full clone can rerun all actor evaluations; the supplementary ZIP excludes fitted
+actors but includes all logged training runs and matched outcomes. Run the original
+random controller in the training environment and reproduce the analysis offline:
+
+~~~powershell
+python -m src.random_control --verify
+python -m src.planning --verify
+python -m src.longer_fit --workers 2
+python -m src.budget_eval --verify
+python scripts/extension_figure.py --verify
+~~~
+
+To reproduce the longer fits without overwriting the recorded evidence, first make
+the fresh rerun tree described below. Copy the original budget actors or fit the
+original budget in that tree; then run the longer fits and python -m src.budget_eval.
+The 50% larger budget also lengthens the default learning-rate anneal. No checkpoint
+or reward weight was chosen from the held-out outcomes.
+
 ## Release and typography checks
 
-All 15 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
+All 17 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
 for prose and NewTX for mathematical symbols. To inspect the embedded fonts,
 install the optional PyMuPDF dependency (not needed for the numerical replay):
 
@@ -162,6 +210,18 @@ For NHS data see the [separate rebuild instructions](data/README.md). For the [e
 
 Training uses CleanRL, Gymnasium and PyTorch. NumPy replays logged decisions and Matplotlib produces the figures. The reported results come from the recorded experiments. Source-plot readings and NHS activity totals are identified separately.
 
-## Assistance and review
+## Research provenance and acknowledgement
 
-AI-assisted tooling was used during project development, analysis, figure preparation and drafting, and for the 25 December reproducibility and packaging improvements. Review the code, results and manuscript against the course’s academic integrity and disclosure requirements before submission. The numerical results were independently rerun from the saved evidence; no new training data or fitted policies were manufactured for this update.
+The research contribution concerns the outpatient investment formulation, equity
+objective, controlled allocation comparisons and interpretation. The two-layer
+actor–critic architecture and PPO training routine are inherited from the cited
+CleanRL implementation, not claimed as a new neural architecture.
+
+OpenAI ChatGPT/Codex (GPT-6.3 Astra, as identified by the author; [ChatGPT](https://chatgpt.com/),
+[Codex](https://openai.com/codex/)) supported prototyping, implementation,
+experiment execution, figures and technical review. The OpenAI ChatGPT assistant
+Zero and integrated web search, computer-use and GitHub tools assisted source
+checks, local experiments, validation and repository maintenance. Results are
+from recorded simulator runs, not generated numerical claims. The author is
+responsible for reviewing the results, research decisions and disclosure before
+submission.

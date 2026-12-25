@@ -3,3 +3,4 @@
 results/study/raw/w*.npz export-ignore
 results/study/stable/w*.npz export-ignore
 results/prices/raw/w*.npz export-ignore
+results/budget/raw/w*.npz export-ignore

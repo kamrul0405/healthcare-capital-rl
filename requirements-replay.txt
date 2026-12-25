@@ -35,3 +35,4 @@ typing_extensions==4.16.0
 tyro==1.0.17
 tzdata==2026.6
 Werkzeug==3.1.9
+imageio==2.37.2
