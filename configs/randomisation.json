@@ -1,0 +1,85 @@
+{
+  "steps": 98304,
+  "weights": [
+    0,
+    0.25
+  ],
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "paths": [
+    73000,
+    73256
+  ],
+  "training": {
+    "growth": [
+      0,
+      0.024
+    ],
+    "demand_sd": [
+      0.05,
+      0.18
+    ],
+    "capacity_scale": [
+      0.75,
+      1.15
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "nominal",
+      "overrides": {}
+    },
+    {
+      "id": "mixed",
+      "overrides": {
+        "growth": 0.012,
+        "demand_sd": 0.12,
+        "capacity": [
+          93.6,
+          68.2,
+          39.1,
+          113
+        ]
+      }
+    },
+    {
+      "id": "reversal",
+      "overrides": {
+        "growth": 0.009,
+        "demand_sd": 0.11,
+        "capacity": [
+          78,
+          62,
+          52.9,
+          101.7
+        ]
+      }
+    },
+    {
+      "id": "extrapolation",
+      "overrides": {
+        "growth": 0.03,
+        "demand_sd": 0.22,
+        "capacity": [
+          104,
+          62,
+          27.6,
+          113
+        ]
+      }
+    },
+    {
+      "id": "budget_cut",
+      "overrides": {
+        "budget": 2.25,
+        "growth": 0.012,
+        "demand_sd": 0.12
+      }
+    }
+  ]
+}
