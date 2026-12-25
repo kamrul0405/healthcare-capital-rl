@@ -1,11 +1,12 @@
 """Regression tests for the offline evidence verifier."""
 from pathlib import Path
 import tempfile
+import hashlib
 import unittest
 
 import numpy as np
 
-from scripts.verify import ROOT, STUDY, check_arrays, check_table, generated, inventory
+from scripts.verify import ROOT, STUDY, check_arrays, check_table, generated, inventory, check_manifest
 
 
 class EvidenceVerification(unittest.TestCase):
@@ -30,6 +31,24 @@ class EvidenceVerification(unittest.TestCase):
             actor.touch()
             with self.assertRaisesRegex(ValueError, "Incomplete actor set"):
                 generated(root)
+
+    def test_manifest_verifies_archive_and_rejects_damage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(check_manifest(root), 0)
+            content = b"recorded result"
+            file = root / "result.csv"
+            file.write_bytes(content)
+            digest = hashlib.sha256(content).hexdigest()
+            manifest = root / "SHA256SUMS.txt"
+            manifest.write_text(f"{digest}  result.csv\n", encoding="utf8")
+            self.assertEqual(check_manifest(root), 1)
+            file.write_bytes(b"modified")
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                check_manifest(root)
+            manifest.write_text(f"{digest}  ../result.csv\n", encoding="utf8")
+            with self.assertRaisesRegex(ValueError, "Malformed"):
+                check_manifest(root)
 
     def test_tables_reject_missing_rows_or_modified_headers(self):
         with tempfile.TemporaryDirectory() as folder:

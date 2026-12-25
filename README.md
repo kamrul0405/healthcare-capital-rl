@@ -62,7 +62,7 @@ python -m venv .venv
 ~~~
 
 - **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper. The verifier rejects missing evidence and partial actor sets.
-- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The upgraded verifier adds four regression tests for completeness, table structure and array integrity. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The upgraded verifier adds five regression tests for completeness, table structure and array integrity. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
 - **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
 
 ## Release and typography checks
@@ -90,7 +90,7 @@ python scripts/package.py ..\Outpatient-investment_supplementary.zip
 
 Use a new filename for every release. The packager refuses to overwrite an
 existing archive. Extract and run the verifier from that extracted folder
-before distribution.
+before distribution. The verifier checks packaged file hashes before recomputing results.
 
 ## Training from scratch
 

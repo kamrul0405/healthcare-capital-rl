@@ -5,12 +5,14 @@ only, as the PDF renderer and fonts can vary between platforms.
 """
 
 import csv
+import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 
@@ -66,6 +68,32 @@ def generated(root=ROOT):
     return outputs | (traces if available else {PRICES / "raw/paths.npz"})
 
 
+def check_manifest(root=ROOT):
+    """Check accidental corruption in a packaged release before rebuilding."""
+    manifest = root / "SHA256SUMS.txt"
+    if not manifest.is_file():
+        return 0  # Git checkouts use their own object integrity.
+    seen = set()
+    for line in manifest.read_text(encoding="utf8").splitlines():
+        digest, sep, name = line.partition("  ")
+        path = PurePosixPath(name)
+        if (
+            not sep or not re.fullmatch(r"[a-f0-9]{64}", digest)
+            or not name or path.is_absolute() or ".." in path.parts
+            or "\\" in name or name in seen
+        ):
+            raise ValueError(f"Malformed or duplicate manifest item: {name}")
+        target = root / path
+        if not target.is_file() or not target.resolve().is_relative_to(root.resolve()):
+            raise FileNotFoundError(f"Missing manifest file: {name}")
+        if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"SHA-256 mismatch: {name}")
+        seen.add(name)
+    if not seen:
+        raise ValueError("Empty archive manifest")
+    return len(seen)
+
+
 def check_table(first, second):
     def rows(file):
         with file.open(newline="", encoding="utf8") as f:
@@ -116,6 +144,9 @@ def check_arrays(first, second):
 def main():
     if not __debug__:
         raise RuntimeError("Run Python without optimisation to enable the study checks")
+    checked = check_manifest()
+    if checked:
+        print(f"SHA-256: {checked} packaged files verified", flush=True)
     outputs = set(generated())
     counts = {"csv": [], "npz": [], "art": []}
     with tempfile.TemporaryDirectory(prefix="bioe-replay-") as folder:

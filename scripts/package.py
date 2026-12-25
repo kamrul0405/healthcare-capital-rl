@@ -65,4 +65,3 @@ if __name__ == "__main__":
     parser.add_argument("--revision", default="HEAD", help="Committed revision to export")
     args = parser.parse_args()
     export(args.destination, args.revision)
-
