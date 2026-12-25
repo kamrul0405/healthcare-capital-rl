@@ -5,6 +5,7 @@ only, as the PDF renderer and fonts can vary between platforms.
 """
 
 import csv
+import json
 import shutil
 import subprocess
 import sys
@@ -18,30 +19,65 @@ STUDY = Path("results/study")
 PRICES = Path("results/prices")
 
 
-def generated():
-    for folder in (STUDY, PRICES):
-        for table in (ROOT / folder).glob("*.csv"):
-            if table.name != "figure3_reference.csv":
-                yield table.relative_to(ROOT)
-    if not any((ROOT / STUDY / "raw").glob("w*.npz")):
-        # In the supplementary ZIP the trajectories are inputs. Rebuild the price bank.
-        yield PRICES / "raw/paths.npz"
-        return
-    for prefix, patterns in [
-        (STUDY / "raw", ("eval-*.npz", "shocks.npz", "plan-*.npz", "activity/*.npz")),
-        (PRICES / "raw", ("regional-*.npz", "common-*.npz", "paths.npz")),
-    ]:
-        for pattern in patterns:
-            for trace in (ROOT / prefix).glob(pattern):
-                yield trace.relative_to(ROOT)
+def inventory(root=ROOT):
+    """Explicit evidence inventory; missing files must never reduce coverage."""
+    study = json.loads((root / "configs/study.json").read_text(encoding="utf8"))
+    prices = json.loads((root / "configs/prices.json").read_text(encoding="utf8"))
+    rules = [f"{name}-0" for name in ("equal", "demand", "shortfall", "worst")]
+    actors = [f"w{w}-{seed}" for w in study["weights"] for seed in study["seeds"]]
+    price_actors = [f"w{w}-{seed}" for w in prices["weights"] for seed in study["seeds"]]
+    weights = [
+        *(STUDY / "raw" / f"{name}.npz" for name in actors),
+        *(PRICES / "raw" / f"{name}.npz" for name in price_actors),
+        STUDY / "stable/w0.25-11.npz",
+    ]
+    tables = {
+        STUDY: "compute effects feedback landmarks open_loop outcomes priority quarterly regions replay replication summary",
+        PRICES: "bootstrap capacity compute contrasts crossings outcomes summary sweep",
+    }
+    outputs = {
+        folder / f"{name}.csv"
+        for folder, names in tables.items()
+        for name in names.split()
+    }
+    traces = {PRICES / "raw/paths.npz"}
+    for folder in (STUDY / "raw", STUDY / "raw/activity"):
+        traces.add(folder / "shocks.npz")
+        traces.update(folder / f"eval-{name}.npz" for name in rules + actors)
+    traces.update(STUDY / "raw" / f"plan-{name}.npz" for name in actors)
+    for case in ("regional", "common"):
+        traces.update(PRICES / "raw" / f"{case}-{name}.npz" for name in rules + price_actors)
+
+    return set(weights), outputs, traces
+
+
+def generated(root=ROOT):
+    weights, outputs, traces = inventory(root)
+    available = [path for path in weights if (root / path).is_file()]
+    if available and len(available) != len(weights):
+        missing = sorted(set(weights) - set(available))
+        raise ValueError(f"Incomplete actor set; missing {', '.join(map(str, missing))}")
+
+    # Logged trajectories are inputs rather than outputs in the supplementary ZIP.
+    required = outputs | traces | {STUDY / "stable/eval-w0.25-11.npz"}
+    missing = sorted(path for path in required if not (root / path).is_file())
+    if missing:
+        raise FileNotFoundError(f"Missing evidence: {', '.join(map(str, missing))}")
+    return outputs | (traces if available else {PRICES / "raw/paths.npz"})
 
 
 def check_table(first, second):
     def rows(file):
-        with file.open(newline="") as f:
+        with file.open(newline="", encoding="utf8") as f:
             return list(csv.reader(f))
 
     actual, expected = rows(first), rows(second)
+    if not actual or not expected:
+        raise ValueError(f"Empty table: {first.name}")
+    if actual[0] != expected[0]:
+        raise ValueError(f"Header mismatch: {first.name}")
+    if len(actual) != len(expected) or any(len(a) != len(b) for a, b in zip(actual, expected)):
+        raise ValueError(f"Table dimensions differ: {first.name}")
     if actual == expected:
         return True
     x, y = [], []
@@ -53,7 +89,7 @@ def check_table(first, second):
                     y.append(float(w))
                 except ValueError as exc:
                     raise AssertionError(f"{first.name} row {i + 1} column {col + 1}") from exc
-    np.testing.assert_allclose(x, y, rtol=1e-6, atol=1e-5, err_msg=first.name)
+    np.testing.assert_allclose(x, y, rtol=1e-6, atol=1e-5, equal_nan=False, err_msg=first.name)
     return False
 
 
@@ -64,10 +100,15 @@ def check_arrays(first, second):
             raise ValueError(f"Field mismatch in {first.name}")
         for key in a.files:
             x, y = a[key], b[key]
+            if x.shape != y.shape or x.dtype != y.dtype:
+                raise ValueError(f"Shape or dtype mismatch in {first.name}/{key}")
+            if np.issubdtype(x.dtype, np.number):
+                if not np.isfinite(x).all() or not np.isfinite(y).all():
+                    raise ValueError(f"Non-finite value in {first.name}/{key}")
             if not np.array_equal(x, y):
                 exact = False
                 np.testing.assert_allclose(
-                    x, y, rtol=1e-6, atol=1e-5, err_msg=f"{first.name}/{key}"
+                    x, y, rtol=1e-6, atol=1e-5, equal_nan=False, err_msg=f"{first.name}/{key}"
                 )
     return exact
 
