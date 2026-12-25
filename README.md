@@ -61,9 +61,36 @@ python -m venv .venv
 .\.venv\Scripts\python scripts/verify.py
 ~~~
 
-- **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper.
-- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including 16 tests. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
-- **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories.
+- **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper. The verifier rejects missing evidence and partial actor sets.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The upgraded verifier adds four regression tests for completeness, table structure and array integrity. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
+
+## Release and typography checks
+
+All 14 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
+for prose and NewTX for mathematical symbols. To inspect the embedded fonts,
+install the optional PyMuPDF dependency (not needed for the numerical replay):
+
+~~~powershell
+.\.venv\Scripts\python -m pip install PyMuPDF==1.27.2.3
+.\.venv\Scripts\python scripts/check_fonts.py
+# If the manuscript PDF is available locally:
+.\.venv\Scripts\python scripts/check_fonts.py --paper paper/study.pdf
+~~~
+
+Create a supplementary archive directly from a committed revision, rather than
+copying the working directory. This prevents stale local build files and
+uncommitted changes from entering the release; fitted actors, font files and
+the manuscript are excluded. The archive records the full revision and a
+SHA-256 manifest of its contents.
+
+~~~powershell
+python scripts/package.py ..\Outpatient-investment_supplementary.zip
+~~~
+
+Use a new filename for every release. The packager refuses to overwrite an
+existing archive. Extract and run the verifier from that extracted folder
+before distribution.
 
 ## Training from scratch
 
@@ -104,3 +131,7 @@ For NHS data see the [separate rebuild instructions](data/README.md). For the [e
 ## Research software
 
 Training uses CleanRL, Gymnasium and PyTorch. NumPy replays logged decisions and Matplotlib produces the figures. The reported results come from the recorded experiments. Source-plot readings and NHS activity totals are identified separately.
+
+## Assistance and review
+
+AI-assisted tooling was used during project development, analysis, figure preparation and drafting, and for the 25 December reproducibility and packaging improvements. Review the code, results and manuscript against the course’s academic integrity and disclosure requirements before submission. The numerical results were independently rerun from the saved evidence; no new training data or fitted policies were manufactured for this update.
