@@ -64,7 +64,7 @@ python -m venv .venv
 ~~~
 
 - **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper. The verifier rejects missing evidence and partial actor sets.
-- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/ReinforcementLearningEquityPPO) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The current suite contains 34 tests, including completeness, table structure, array integrity, stress-path pairing and independent planning controls. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/ReinforcementLearningEquityPPO) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The current suite contains 38 tests, including completeness, table structure, array integrity, stress-path pairing and independent planning controls. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
 - **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
 
 ## Independent frozen-policy stress test (exploratory)
@@ -145,7 +145,7 @@ or reward weight was chosen from the held-out outcomes.
 
 ## Release and typography checks
 
-All 20 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
+All 22 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
 for prose and NewTX for mathematical symbols. To inspect the embedded fonts,
 install the optional PyMuPDF dependency (not needed for the numerical replay):
 
@@ -183,6 +183,16 @@ A separate workload stress uses actual completed echocardiography activity from 
 [Protocol](docs/randomisation-protocol.md) | [Regional protocol](docs/icb-protocol.md) | [Results and limitations](docs/randomisation-results.md) | [Data source and licence](data/README.md) | [Full contrasts](results/randomisation/contrasts.csv) | [ICB contrasts](results/icb/contrasts.csv)
 
 The full clone re-evaluates all actors; the offline supplementary archive retains path-level outcomes and training logs and verifies tables using `--traces`. Use the verifier for both extensions.
+
+## Forward multi-year workload and minimum-access reward
+
+Five additional matched fits use the alternative H + 0.25 minimum-access objective, keeping the original environment and 98,304-step training budget (491,520 extra transitions). On the fresh base synthetic bank, relative to range-penalised PPO, coverage rose 0.27 pp but the access gap widened 2.71 pp and minimum access decreased 1.42 pp. Under the changed-capacity case, minimum access instead improved 1.31 pp. A minimum bonus is not automatically a better policy.
+
+We downloaded 24 additional official NHS DM01 files and audited all 36 months from April 2023 to March 2026, including 5.84 million echo and 14.08 million MRI completed procedures across 42 complete ICBs. Actual chronological activity profiles are normalised only to 2023–24 and followed through 2024–25 into a new 2025–26 time holdout. A second synthetic initial stock scenario ranks capacity ratios by historical waitlist pressure. Across both modalities, the minimum objective slightly increased coverage but worsened equity under original stocks; pressure-ranked results point in a more favourable direction but do not establish joint improvement. The priority comparator remains strong. This is empirical workload-informed transfer within a synthetic simulator, not real patient-level validation.
+
+![Forward workload replay](figures/forward/forward.png)
+
+[Pre-specified protocol](docs/forward-protocol.md) | [Results and limitations](docs/forward-results.md) | [Source manifest](data/forward_sources.csv) | [Full contrasts](results/forward/contrasts.csv)
 
 ## Training from scratch
 

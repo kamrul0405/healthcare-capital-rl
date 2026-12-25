@@ -37,14 +37,26 @@ def draw(dest):
     fig.text(.055,.85,"42 ICBs; 36 months; observed completed activity profiles, synthetic investment dynamics.",fontsize=8)
     fig.text(.055,.025,"a: 10th-90th ICB percentiles, late-year holdout shaded. b: paired 95% seed intervals; positive favours minimum reward.",fontsize=7)
     save(fig,dest,"forward")
+    compact,a=plt.subplots(figsize=(3.45,1.65))
+    compact.subplots_adjust(left=.16,right=.98,top=.94,bottom=.24)
+    for i,(name,c) in enumerate([("Echo",TEAL),("MRI",BLUE)]):
+        f=factors[i];q=np.arange(12);lo,hi=np.quantile(f,[.1,.9],axis=0)
+        a.fill_between(q,lo,hi,color=c,alpha=.13,lw=0)
+        a.plot(q,f.mean(0),color=c,lw=1.35,marker="o",ms=2.5,label=name)
+    a.axvspan(7.5,11.5,color="#E8EEF2",zorder=-3);a.axhline(1,c="#80909B",lw=.6)
+    a.set_xticks([1.5,5.5,9.5],["2023-24","2024-25","2025-26"])
+    a.set_xlim(-.3,11.5);a.set_ylabel("Relative activity",fontsize=8);a.grid(axis="y",color=GRID,lw=.5)
+    a.tick_params(labelsize=7,length=0,pad=3);a.legend(frameon=False,fontsize=7,loc="upper left",ncol=2)
+    save(compact,dest,"forward_profiles")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--verify",action="store_true");a=p.parse_args()
     if a.verify:
         with tempfile.TemporaryDirectory() as d:
             draw(Path(d))
-            for ext in ("pdf","png","svg"):
-                p=Path(d)/f"forward.{ext}"
-                if not p.stat().st_size:raise ValueError("Empty figure")
-                print(f"Forward figure {ext}: {'exact' if p.read_bytes()==(DEST/p.name).read_bytes() else 'renderer differs'}")
+            for name in ("forward","forward_profiles"):
+                for ext in ("pdf","png","svg"):
+                    p=Path(d)/f"{name}.{ext}"
+                    if not p.stat().st_size:raise ValueError("Empty figure")
+                    print(f"Forward figure {name} {ext}: {'exact' if p.read_bytes()==(DEST/p.name).read_bytes() else 'renderer differs'}")
     else:draw(DEST)
