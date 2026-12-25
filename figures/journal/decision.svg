@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="488pt" height="129pt" viewBox="0 0 488 129" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="488pt" height="166pt" viewBox="0 0 488 166" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,8 +20,8 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 129
-L 488 129
+   <path d="M 0 166
+L 488 166
 L 488 0
 L 0 0
 z
@@ -29,338 +29,302 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 16 39.5
-L 103 39.5
-L 103 46.5
-L 16 46.5
+    <path d="M 15 39.8
+L 100 39.8
+L 100 46.2
+L 15 46.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #e6ecf1"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #e6ecf1"/>
    </g>
    <g id="patch_3">
-    <path d="M 16 39.5
-L 98.254545 39.5
-L 98.254545 46.5
-L 16 46.5
+    <path d="M 15 39.8
+L 95.363636 39.8
+L 95.363636 46.2
+L 15 46.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #425d9d"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #425d9d"/>
    </g>
    <g id="patch_4">
-    <path d="M 16 56.5
-L 103 56.5
-L 103 63.5
-L 16 63.5
+    <path d="M 15 54.8
+L 100 54.8
+L 100 61.2
+L 15 61.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #e6ecf1"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #e6ecf1"/>
    </g>
    <g id="patch_5">
-    <path d="M 16 56.5
-L 79.458824 56.5
-L 79.458824 63.5
-L 16 63.5
+    <path d="M 15 54.8
+L 77 54.8
+L 77 61.2
+L 15 61.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #82accd"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #82accd"/>
    </g>
    <g id="patch_6">
-    <path d="M 16 73.5
-L 103 73.5
-L 103 80.5
-L 16 80.5
+    <path d="M 15 69.8
+L 100 69.8
+L 100 76.2
+L 15 76.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #e6ecf1"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #e6ecf1"/>
    </g>
    <g id="patch_7">
-    <path d="M 16 73.5
-L 69.36 73.5
-L 69.36 80.5
-L 16 80.5
+    <path d="M 15 69.8
+L 67.133333 69.8
+L 67.133333 76.2
+L 15 76.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #00877a"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #00877a"/>
    </g>
    <g id="patch_8">
-    <path d="M 16 90.5
-L 103 90.5
-L 103 97.5
-L 16 97.5
+    <path d="M 15 84.8
+L 100 84.8
+L 100 91.2
+L 15 91.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #e6ecf1"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #e6ecf1"/>
    </g>
    <g id="patch_9">
-    <path d="M 16 90.5
-L 91.623077 90.5
-L 91.623077 97.5
-L 16 97.5
+    <path d="M 15 84.8
+L 88.884615 84.8
+L 88.884615 91.2
+L 15 91.2
 z
-" clip-path="url(#pd613577ba7)" style="fill: #d39a4b"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #d39a4b"/>
    </g>
    <g id="patch_10">
-    <path d="M 181 68
-L 175 65.5
-L 175 70.5
+    <path d="M 160 38
+L 230 38
+L 230 107
+L 160 107
 z
-" clip-path="url(#pd613577ba7)" style="fill: #142c45; stroke: #142c45; stroke-linejoin: miter"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #edf3f7"/>
    </g>
    <g id="patch_11">
-    <path d="M 206 68
-C 239 68 227 43 252 43
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #425d9d; stroke-width: 1.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="PathCollection_1">
-    <defs>
-     <path id="m1588f2b97b" d="M 0 2.345208
-C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312
-C 2.098102 1.218523 2.345208 0.621956 2.345208 0
-C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312
-C 1.218523 -2.098102 0.621956 -2.345208 0 -2.345208
-C -0.621956 -2.345208 -1.218523 -2.098102 -1.658312 -1.658312
-C -2.098102 -1.218523 -2.345208 -0.621956 -2.345208 0
-C -2.345208 0.621956 -2.098102 1.218523 -1.658312 1.658312
-C -1.218523 2.098102 -0.621956 2.345208 0 2.345208
+    <path d="M 160 112
+L 230 112
+L 230 136
+L 160 136
 z
-"/>
-    </defs>
-    <g clip-path="url(#pd613577ba7)">
-     <use xlink:href="#m1588f2b97b" x="255" y="43" style="fill: #425d9d"/>
-    </g>
+" clip-path="url(#pa37a05b68c)" style="fill: #edf3f7"/>
    </g>
    <g id="patch_12">
-    <path d="M 206 68
-C 239 68 227 60 252 60
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #82accd; stroke-width: 1.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="PathCollection_2">
-    <defs>
-     <path id="m8532728039" d="M 0 2.345208
-C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312
-C 2.098102 1.218523 2.345208 0.621956 2.345208 0
-C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312
-C 1.218523 -2.098102 0.621956 -2.345208 0 -2.345208
-C -0.621956 -2.345208 -1.218523 -2.098102 -1.658312 -1.658312
-C -2.098102 -1.218523 -2.345208 -0.621956 -2.345208 0
-C -2.345208 0.621956 -2.098102 1.218523 -1.658312 1.658312
-C -1.218523 2.098102 -0.621956 2.345208 0 2.345208
+    <path d="M 245 38
+L 332 38
+L 332 107
+L 245 107
 z
-"/>
-    </defs>
-    <g clip-path="url(#pd613577ba7)">
-     <use xlink:href="#m8532728039" x="255" y="60" style="fill: #82accd"/>
-    </g>
+" clip-path="url(#pa37a05b68c)" style="fill: #e9f6f1"/>
    </g>
    <g id="patch_13">
-    <path d="M 206 68
-C 239 68 227 77 252 77
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #00877a; stroke-width: 1.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="PathCollection_3">
-    <defs>
-     <path id="meb2a9893f2" d="M 0 2.345208
-C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312
-C 2.098102 1.218523 2.345208 0.621956 2.345208 0
-C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312
-C 1.218523 -2.098102 0.621956 -2.345208 0 -2.345208
-C -0.621956 -2.345208 -1.218523 -2.098102 -1.658312 -1.658312
-C -2.098102 -1.218523 -2.345208 -0.621956 -2.345208 0
-C -2.345208 0.621956 -2.098102 1.218523 -1.658312 1.658312
-C -1.218523 2.098102 -0.621956 2.345208 0 2.345208
+    <path d="M 346 38
+L 486 38
+L 486 72
+L 346 72
 z
-"/>
-    </defs>
-    <g clip-path="url(#pd613577ba7)">
-     <use xlink:href="#meb2a9893f2" x="255" y="77" style="fill: #00877a"/>
-    </g>
+" clip-path="url(#pa37a05b68c)" style="fill: #edf3f7"/>
    </g>
    <g id="patch_14">
-    <path d="M 206 68
-C 239 68 227 94 252 94
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #d39a4b; stroke-width: 1.6; stroke-linejoin: miter"/>
-   </g>
-   <g id="PathCollection_4">
-    <defs>
-     <path id="ma2f867e61b" d="M 0 2.345208
-C 0.621956 2.345208 1.218523 2.098102 1.658312 1.658312
-C 2.098102 1.218523 2.345208 0.621956 2.345208 0
-C 2.345208 -0.621956 2.098102 -1.218523 1.658312 -1.658312
-C 1.218523 -2.098102 0.621956 -2.345208 0 -2.345208
-C -0.621956 -2.345208 -1.218523 -2.098102 -1.658312 -1.658312
-C -2.098102 -1.218523 -2.345208 -0.621956 -2.345208 0
-C -2.345208 0.621956 -2.098102 1.218523 -1.658312 1.658312
-C -1.218523 2.098102 -0.621956 2.345208 0 2.345208
+    <path d="M 346 80
+L 486 80
+L 486 123
+L 346 123
 z
-"/>
-    </defs>
-    <g clip-path="url(#pd613577ba7)">
-     <use xlink:href="#ma2f867e61b" x="255" y="94" style="fill: #d39a4b"/>
-    </g>
-   </g>
-   <g id="patch_15">
-    <path d="M 349 68
-L 343 65.5
-L 343 70.5
-z
-" clip-path="url(#pd613577ba7)" style="fill: #142c45; stroke: #142c45; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_16">
-    <path d="M 195 104
-L 192.5 110
-L 197.5 110
-z
-" clip-path="url(#pd613577ba7)" style="fill: #00796f; stroke: #00796f; stroke-linejoin: miter"/>
+" clip-path="url(#pa37a05b68c)" style="fill: #e9f6f1"/>
    </g>
    <g id="line2d_1">
-    <path d="M 143 68
-L 181 68
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #142c45; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 416 123
+L 416 151
+" clip-path="url(#pa37a05b68c)" style="fill: none; stroke: #00796f; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
-    <path d="M 262 43
-L 309 43
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #425d9d; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 416 151
+L 195 151
+" clip-path="url(#pa37a05b68c)" style="fill: none; stroke: #00796f; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
-    <path d="M 262 60
-L 309 60
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #82accd; stroke-width: 1.35; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_4">
-    <path d="M 262 77
-L 309 77
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #00877a; stroke-width: 1.35; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_5">
-    <path d="M 262 94
-L 309 94
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #d39a4b; stroke-width: 1.35; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_6">
-    <path d="M 274 37
-L 274 101
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: #445b71; stroke-width: 0.7"/>
-   </g>
-   <g id="line2d_7">
-    <path d="M 292 37
-L 292 101
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke-dasharray: 0.7,1.4; stroke-dashoffset: 0; stroke: #445b71; stroke-width: 0.7"/>
-   </g>
-   <g id="line2d_8">
-    <path d="M 315 68
-L 349 68
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #142c45; stroke-width: 0.9; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_9">
-    <path d="M 430 100
-L 430 120
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_10">
-    <path d="M 430 120
-L 195 120
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_11">
-    <path d="M 195 120
-L 195 108
-" clip-path="url(#pd613577ba7)" style="fill: none; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 237 151
+L 237 95
+" clip-path="url(#pa37a05b68c)" style="fill: none; stroke: #00796f; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="0" y="11.465547" transform="rotate(-0 0 11.465547)">a</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="15" y="11.541172" transform="rotate(-0 15 11.541172)">Initial capacity</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="15" y="11.465547" transform="rotate(-0 15 11.465547)">Observed state</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="178" y="11.465547" transform="rotate(-0 178 11.465547)">b</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="157" y="11.465547" transform="rotate(-0 157 11.465547)">b</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="193" y="11.541172" transform="rotate(-0 193 11.541172)">Quarterly investment</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="172" y="11.541172" transform="rotate(-0 172 11.541172)">Actor-critic policy</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="359" y="11.465547" transform="rotate(-0 359 11.465547)">c</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="345" y="11.465547" transform="rotate(-0 345 11.465547)">c</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="374" y="11.465547" transform="rotate(-0 374 11.465547)">Service delivered</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="360" y="11.465547" transform="rotate(-0 360 11.465547)">Service transition</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="0" y="27.955508" transform="rotate(-0 0 27.955508)">Share of median demand (%)</text>
+    <text style="font-size: 7.92px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="0" y="26.895231" transform="rotate(-0 0 26.895231)">Initial capacity / median demand</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="178" y="27.947877" transform="rotate(-0 178 27.947877)">One budget, four spending shares</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="1" y="44.972437" transform="rotate(-0 1 44.972437)">A</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 8.03px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="359" y="27.929082" transform="rotate(-0 359 27.929082)">Demand after installation</text>
+    <text style="font-weight: 700; font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="125" y="44.824505" transform="rotate(-0 125 44.824505)">94.5%</text>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="2" y="44.972437" transform="rotate(-0 2 44.972437)">A</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="1" y="59.972437" transform="rotate(-0 1 59.972437)">B</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 8.58px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="130" y="44.923127" transform="rotate(-0 130 44.923127)">94.5</text>
+    <text style="font-weight: 700; font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="125" y="59.824505" transform="rotate(-0 125 59.824505)">72.9%</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="2" y="61.972437" transform="rotate(-0 2 61.972437)">B</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="1" y="74.972437" transform="rotate(-0 1 74.972437)">C</text>
    </g>
    <g id="text_13">
-    <text style="font-weight: 700; font-size: 8.58px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="130" y="61.923127" transform="rotate(-0 130 61.923127)">72.9</text>
+    <text style="font-weight: 700; font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="125" y="74.824505" transform="rotate(-0 125 74.824505)">61.3%</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="2" y="78.972437" transform="rotate(-0 2 78.972437)">C</text>
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="1" y="89.972437" transform="rotate(-0 1 89.972437)">D</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 8.58px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="130" y="78.923127" transform="rotate(-0 130 78.923127)">61.3</text>
+    <text style="font-weight: 700; font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="125" y="89.824505" transform="rotate(-0 125 89.824505)">86.9%</text>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: start; fill: #142c45" x="2" y="95.972437" transform="rotate(-0 2 95.972437)">D</text>
+    <text style="font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="0" y="109.974199" transform="rotate(-0 0 109.974199)">13 inputs: capacity, demand,</text>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 8.58px; font-family: 'Times New Roman'; text-anchor: end; fill: #142c45" x="130" y="95.923127" transform="rotate(-0 130 95.923127)">86.9</text>
+    <text style="font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="0" y="120.981934" transform="rotate(-0 0 120.981934)">prices, horizon fraction</text>
    </g>
    <g id="text_18">
-    <text style="font-weight: 700; font-size: 9.02px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="360" y="49.080942" transform="rotate(-0 360 49.080942)">Coverage</text>
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: start; fill: #00796f" x="0" y="134.913613" transform="rotate(-0 0 134.913613)">Normalise and clip</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 133 72
+Q 145 72 156.049671 72
+" style="fill: none; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 152.849671 70.4
+L 156.049671 72
+L 152.849671 73.6
+z
+" style="fill: #142c45; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
    </g>
    <g id="text_19">
-    <text style="font-size: 8.03px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="360" y="60.929082" transform="rotate(-0 360 60.929082)">Total served / total demand</text>
+    <text style="font-weight: 700; font-size: 9.02px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c45" x="195" y="49.021748" transform="rotate(-0 195 49.021748)">Actor</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 9.02px; font-family: 'Times New Roman'; text-anchor: start; fill: #bc4b24" x="360" y="81.0746" transform="rotate(-0 360 81.0746)">Access gap</text>
+    <text style="font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="195" y="62.981934" transform="rotate(-0 195 62.981934)">64 → 64 tanh</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 8.03px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="360" y="92.921554" transform="rotate(-0 360 92.921554)">Highest rate − lowest rate</text>
+    <text style="font-size: 7.92px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="195" y="76.902656" transform="rotate(-0 195 76.902656)">4 Gaussian means</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 7.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="195" y="100.842586" transform="rotate(-0 195 100.842586)">Policy</text>
+    <text style="font-size: 7.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="195" y="90.842586" transform="rotate(-0 195 90.842586)">+ learned log SD</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 7.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="283" y="109.849805" transform="rotate(-0 283 109.849805)">Installation</text>
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c45" x="195" y="119.84916" transform="rotate(-0 195 119.84916)">Critic</text>
    </g>
    <g id="text_24">
-    <g id="patch_17">
-     <path d="M 248.917188 123.686074
-L 383.082813 123.686074
-L 383.082813 116.313926
-L 248.917188 116.313926
+    <text style="font-size: 7.7px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="195" y="130.849805" transform="rotate(-0 195 130.849805)">64 → 64 → value</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 230 72
+Q 237 72 243.049671 72
+" style="fill: none; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 239.849671 70.4
+L 243.049671 72
+L 239.849671 73.6
+z
+" style="fill: #142c45; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #00796f" x="288.5" y="49.032938" transform="rotate(-0 288.5 49.032938)">Feasible spending</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="288.5" y="63.974199" transform="rotate(-0 288.5 63.974199)">Clip logits</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="288.5" y="77.981934" transform="rotate(-0 288.5 77.981934)">exp(2 × action)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.92px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="288.5" y="90.895231" transform="rotate(-0 288.5 90.895231)">Allocate budget = 3</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 332 72
+Q 338 72 343.049671 72
+" style="fill: none; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 339.849671 70.4
+L 343.049671 72
+L 339.849671 73.6
+z
+" style="fill: #142c45; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 9.02px; font-family: 'Times New Roman'; text-anchor: middle; fill: #142c45" x="416" y="50.021748" transform="rotate(-0 416 50.021748)">Install next quarter</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.03px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="416" y="62.929082" transform="rotate(-0 416 62.929082)">Depreciate + purchased stock</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 416 73
+Q 416 76 416 78.049671
+" style="fill: none; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 417.6 74.849671
+L 416 78.049671
+L 414.4 74.849671
+z
+" style="fill: #142c45; stroke: #142c45; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.58px; font-family: 'Times New Roman'; text-anchor: middle; fill: #00796f" x="416" y="91.982114" transform="rotate(-0 416 91.982114)">Coverage H and regional gap G</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.92px; font-family: 'Times New Roman'; text-anchor: middle; fill: #445b71" x="416" y="106.902656" transform="rotate(-0 416 106.902656)">Demand realised after order</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #00796f" x="416" y="117.84916" transform="rotate(-0 416 117.84916)">Reward H − wG</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 195 151
+Q 195 144 195 137.950329
+" style="fill: none; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 193.4 141.150329
+L 195 137.950329
+L 196.6 141.150329
+z
+" style="fill: #00796f; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 237 95
+Q 233.5 95 230.950329 95
+" style="fill: none; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
+    <path d="M 234.150329 96.6
+L 230.950329 95
+L 234.150329 93.4
+z
+" style="fill: #00796f; stroke: #00796f; stroke-width: 0.85; stroke-linecap: round"/>
+   </g>
+   <g id="text_34">
+    <g id="patch_21">
+     <path d="M 254.120548 154.629295
+L 355.879452 154.629295
+L 355.879452 147.370705
+L 254.120548 147.370705
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-weight: 700; font-size: 8.25px; font-family: 'Times New Roman'; text-anchor: middle; fill: #00796f" x="316" y="121.905879" transform="rotate(-0 316 121.905879)">  Reward  =  coverage − weight × gap  </text>
+    <text style="font-weight: 700; font-size: 8.14px; font-family: 'Times New Roman'; text-anchor: middle; fill: #00796f" x="305" y="152.888098" transform="rotate(-0 305 152.888098)">  GAE / PPO clipped update  </text>
    </g>
-   <g id="PathCollection_5">
-    <path d="M 195 82.832397
-C 198.933598 82.832397 202.706615 81.269562 205.488088 78.488088
-C 208.269562 75.706615 209.832397 71.933598 209.832397 68
-C 209.832397 64.066402 208.269562 60.293385 205.488088 57.511912
-C 202.706615 54.730438 198.933598 53.167603 195 53.167603
-C 191.066402 53.167603 187.293385 54.730438 184.511912 57.511912
-C 181.730438 60.293385 180.167603 64.066402 180.167603 68
-C 180.167603 71.933598 181.730438 75.706615 184.511912 78.488088
-C 187.293385 81.269562 191.066402 82.832397 195 82.832397
-z
-" clip-path="url(#pd613577ba7)" style="fill: #142c45"/>
-   </g>
-   <g id="text_25">
-    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Times New Roman'; text-anchor: middle; fill: #ffffff" x="195" y="69.972437" transform="rotate(-0 195 69.972437)">PPO</text>
+   <g id="text_35">
+    <text style="font-size: 7.7px; font-family: 'Times New Roman'; text-anchor: start; fill: #445b71" x="0" y="154.849805" transform="rotate(-0 0 154.849805)">Frozen evaluation uses mean action.</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pd613577ba7">
-   <rect x="0" y="0" width="488" height="129"/>
+  <clipPath id="pa37a05b68c">
+   <rect x="0" y="0" width="488" height="166"/>
   </clipPath>
  </defs>
 </svg>

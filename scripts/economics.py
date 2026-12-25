@@ -78,63 +78,57 @@ def price():
 
 
 def decision():
-    """A single investment step, using actual initial-condition ratios."""
-    b = Sheet(129)
+    """State, inherited actor-critic and custom purchasing transition."""
+    b = Sheet(166)
     cfg = json.loads(Path("configs/study.json").read_text())
-    b.head(0, "a", "Initial capacity")
-    b.head(178, "b", "Quarterly investment")
-    b.head(359, "c", "Service delivered")
-    b.text(0, 26, "Share of median demand (%)", 7.4, SUB)
-    b.text(178, 26, "One budget, four spending shares", 7.4, SUB)
-    b.text(359, 26, "Demand after installation", 7.3, SUB)
-    # Capacity at initial median demand, distinct from realised rates.
-    ys = [43, 60, 77, 94]
-    for i, y in enumerate(ys):
+    b.head(0, "a", "Observed state")
+    b.head(157, "b", "Actor-critic policy")
+    b.head(345, "c", "Service transition")
+    b.text(0, 25, "Initial capacity / median demand", 7.2, SUB)
+    for i, y in enumerate([43, 58, 73, 88]):
         frac = cfg["capacity"][i] / cfg["demand"][i]
-        b.text(2, y, "ABCD"[i], 8, INK, "bold")
-        b.rect(16, y - 3.5, 87, 7, "#E6ECF1")
-        b.rect(16, y - 3.5, 87 * frac, 7, REG[i])
-        b.text(130, y, f"{100 * frac:.1f}", 7.8, INK, "bold", "right")
-    b.line(143, 68, 181, 68, INK, 0.9)
-    b.bg.fill([181, 175, 175], [68, 65.5, 70.5], color=INK)
-    # Branches denote the four controls, not quantities.
-    for y, c in zip(ys, REG):
-        b.bg.add_patch(
-            PathPatch(
-                MP([(206, 68), (239, 68), (227, y), (252, y)], [1, 4, 4, 4]),
-                ec=c,
-                fc="none",
-                lw=1.6,
-            )
-        )
-        b.bg.scatter(255, y, c=c, s=22, lw=0)
-        b.line(262, y, 309, y, c, 1.35)
-    b.bg.scatter(195, 68, s=880, fc=INK, ec="none", zorder=4)
-    b.text(195, 68, "PPO", 8, "white", "bold", ha="center", zorder=5)
-    for x in [274, 292]:
-        b.line(x, 37, x, 101, SUB, 0.7, ls=(0, (1, 2)))
-    b.line(315, 68, 349, 68, INK, 0.9)
-    b.bg.fill([349, 343, 343], [68, 65.5, 70.5], color=INK)
-    b.text(360, 47, "Coverage", 8.2, TEAL, "bold")
-    b.text(360, 59, "Total served / total demand", 7.3, SUB)
-    b.text(360, 79, "Access gap", 8.2, RUST, "bold")
-    b.text(360, 91, "Highest rate − lowest rate", 7.3, SUB)
-    b.text(195, 99, "Policy", 7, SUB, ha="center")
-    b.text(283, 108, "Installation", 7, SUB, ha="center")
-    b.line(430, 100, 430, 120, TEAL, 0.85)
-    b.line(430, 120, 195, 120, TEAL, 0.85)
-    b.line(195, 120, 195, 108, TEAL, 0.85)
-    b.bg.fill([195, 192.5, 197.5], [104, 110, 110], color=TEAL)
-    b.text(
-        316,
-        120,
-        "  Reward  =  coverage − weight × gap  ",
-        7.5,
-        TEAL,
-        "bold",
-        "center",
-        bbox={"facecolor": "white", "edgecolor": "none", "pad": 0},
-    )
+        b.text(1, y, "ABCD"[i], 8, INK, "bold")
+        b.rect(15, y-3.2, 85, 6.4, "#E6ECF1")
+        b.rect(15, y-3.2, 85*frac, 6.4, REG[i])
+        b.text(125, y, f"{100*frac:.1f}%", 7.4, INK, "bold", "right")
+    b.text(0, 108, "13 inputs: capacity, demand,", 7.5, SUB)
+    b.text(0, 119, "prices, horizon fraction", 7.5, SUB)
+    b.text(0, 133, "Normalise and clip", 7.5, TEAL, "bold")
+    def arrow(x,y,x1,y1,color=INK):
+        b.bg.annotate("",xy=(x1,y1),xytext=(x,y),
+                      arrowprops=dict(arrowstyle="-|>",color=color,lw=.85,shrinkA=0,shrinkB=0))
+    arrow(133,72,157,72)
+    b.rect(160,38,70,69,"#EDF3F7")
+    b.text(195,47,"Actor",8.2,INK,"bold","center")
+    b.text(195,61,"64 → 64 tanh",7.5,SUB,ha="center")
+    b.text(195,75,"4 Gaussian means",7.2,SUB,ha="center")
+    b.text(195,89,"+ learned log SD",7.0,SUB,ha="center")
+    b.rect(160,112,70,24,"#EDF3F7")
+    b.text(195,118,"Critic",7.5,INK,"bold","center")
+    b.text(195,129,"64 → 64 → value",7.0,SUB,ha="center")
+    arrow(230,72,244,72)
+    b.rect(245,38,87,69,"#E9F6F1")
+    b.text(288.5,47,"Feasible spending",8.0,TEAL,"bold","center")
+    b.text(288.5,62,"Clip logits",7.5,SUB,ha="center")
+    b.text(288.5,76,"exp(2 × action)",7.5,SUB,ha="center")
+    b.text(288.5,89,"Allocate budget = 3",7.2,SUB,ha="center")
+    arrow(332,72,344,72)
+    b.rect(346,38,140,34,"#EDF3F7")
+    b.text(416,48,"Install next quarter",8.2,INK,"bold","center")
+    b.text(416,61,"Depreciate + purchased stock",7.3,SUB,ha="center")
+    arrow(416,73,416,79)
+    b.rect(346,80,140,43,"#E9F6F1")
+    b.text(416,90,"Coverage H and regional gap G",7.8,TEAL,"bold","center")
+    b.text(416,105,"Demand realised after order",7.2,SUB,ha="center")
+    b.text(416,116,"Reward H − wG",7.5,TEAL,"bold","center")
+    b.line(416,123,416,151,TEAL,.8)
+    b.line(416,151,195,151,TEAL,.8)
+    arrow(195,151,195,137,TEAL)
+    b.line(237,151,237,95,TEAL,.8)
+    arrow(237,95,230,95,TEAL)
+    b.text(305,151,"  GAE / PPO clipped update  ",7.4,TEAL,"bold","center",
+           bbox={"facecolor":"white","edgecolor":"none","pad":0})
+    b.text(0,153,"Frozen evaluation uses mean action.",7.0,SUB)
     b.save("decision")
 
 
