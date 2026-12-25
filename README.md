@@ -64,7 +64,7 @@ python -m venv .venv
 ~~~
 
 - **Supplementary ZIP.** The verifier uses logged orders and service trajectories. It regenerates 20 tables, the price path bank and 21 figure files in about 10–20 seconds on the test laptop. The actor test is skipped. The ZIP excludes fitted weights and the paper. The verifier rejects missing evidence and partial actor sets.
-- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/ReinforcementLearningEquityPPO) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The current suite contains 28 tests, including completeness, table structure, array integrity, stress-path pairing and independent planning controls. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
+- **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/ReinforcementLearningEquityPPO) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/ReinforcementLearningEquityPPO/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The current suite contains 34 tests, including completeness, table structure, array integrity, stress-path pairing and independent planning controls. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
 - **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
 
 ## Independent frozen-policy stress test (exploratory)
@@ -145,7 +145,7 @@ or reward weight was chosen from the held-out outcomes.
 
 ## Release and typography checks
 
-All 17 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
+All 20 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
 for prose and NewTX for mathematical symbols. To inspect the embedded fonts,
 install the optional PyMuPDF dependency (not needed for the numerical replay):
 
@@ -169,6 +169,20 @@ python scripts/package.py ..\Outpatient-investment_supplementary.zip
 Use a new filename for every release. The packager refuses to overwrite an
 existing archive. Extract and run the verifier from that extracted folder
 before distribution. The verifier checks packaged file hashes before recomputing results.
+
+## Domain-randomised PPO and regional NHS workload transfer (exploratory)
+
+Training across uncertain starting capacity, demand growth and demand volatility adds ten matched 98,304-step fits (983,040 new training transitions), keeping the original PPO implementation, both reward objectives and five seeds. The 256-path independent evaluation found a moderate-equity PPO reward gain of 0.31 pp (0.02–0.60) averaged across four nonnominal scenarios, dominated by a change in the capacity bottleneck (+2.41 pp, 1.80–3.02). On the nominal scenario reward instead fell 0.91 pp (0.50–1.32 loss). This is a generalisation trade-off, not proof of algorithm superiority.
+
+![Domain randomisation contrasts](figures/randomisation/domain.png)
+
+A separate workload stress uses actual completed echocardiography activity from 42 NHS commissioner-parent ICBs, comprising 1,992,996 procedures over 12 months (504 ICB-month totals). The 42 cyclic ICB panels place every observed regional quarterly profile in each synthetic slot, on 128 fresh matched paths per panel. Under this perturbation randomized moderate PPO gains 0.52 pp coverage but widens the gap by 4.91 pp and loses 0.71 pp in reward relative to nominal training. The priority rule remains competitive. These are observed workload shapes imposed on a synthetic environment, not actual demand or clinical validation.
+
+![Regional workload stress](figures/randomisation/icb.png)
+
+[Protocol](docs/randomisation-protocol.md) | [Regional protocol](docs/icb-protocol.md) | [Results and limitations](docs/randomisation-results.md) | [Data source and licence](data/README.md) | [Full contrasts](results/randomisation/contrasts.csv) | [ICB contrasts](results/icb/contrasts.csv)
+
+The full clone re-evaluates all actors; the offline supplementary archive retains path-level outcomes and training logs and verifies tables using `--traces`. Use the verifier for both extensions.
 
 ## Training from scratch
 

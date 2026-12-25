@@ -13,8 +13,8 @@ def draw(dest):
     rule=read("results/randomisation/priority.csv")
     ids=["nominal","mixed","reversal","extrapolation","budget_cut","average"]
     names=["Nominal","Mixed","Capacity shift","Extrapolation","Budget cut","Stress mean"]
-    fig,ax=plt.subplots(1,2,figsize=(7.1,3.5))
-    fig.subplots_adjust(left=.21,right=.97,bottom=.23,top=.76,wspace=.65)
+    fig,ax=plt.subplots(1,2,figsize=(7.1,3.65))
+    fig.subplots_adjust(left=.21,right=.97,bottom=.28,top=.76,wspace=.65)
     for key,sign,colour,fmt,label,offset in [("coverage_pp",1,TEAL,"o","Coverage gain",-.19),("gap_pp",-1,BLUE,"s","Gap reduction",0),("reward_pp",1,RUST,"^","Reward gain",.19)]:
         rec=[next(r for r in rows if r["scenario"]==s and float(r["weight"])==.25 and r["metric"]==key) for s in ids[:-1]]
         rec.append(next(r for r in primary if float(r["weight"])==.25 and r["metric"]==key))
@@ -29,11 +29,11 @@ def draw(dest):
     for a in ax:
         a.axvline(0,c="#80909B",lw=.75);a.grid(axis="x",color=GRID,lw=.5)
         a.tick_params(length=0,pad=4)
-    ax[0].set_yticks(np.arange(6),names);ax[0].set_ylim(5.6,-.6);ax[0].set_xlabel("Randomised minus nominal (pp)")
+    ax[0].set_yticks(np.arange(6),names);ax[0].set_ylim(5.6,-.6);ax[0].set_xlabel("Benefit of randomised training (pp)")
     ax[1].set_yticks(np.arange(5),names[:-1]);ax[1].set_ylim(5.6,-.6);ax[1].set_xlabel("PPO minus priority rule (pp)")
     ax[0].set_title("a  Equity PPO: paired changes",loc="left",fontsize=10,weight="bold",color=TEAL)
     ax[1].set_title("b  Reward versus rule",loc="left",fontsize=10,weight="bold",color=TEAL)
-    for a in ax:a.legend(loc="upper center",bbox_to_anchor=(.5,-.19),fontsize=7,frameon=False,ncol=2)
+    for a in ax:a.legend(loc="upper center",bbox_to_anchor=(.5,-.16),fontsize=7,frameon=False,ncol=2)
     fig.text(.06,.92,"Generalisation through uncertain training environments",fontsize=14,weight="bold")
     fig.text(.06,.85,"Same PPO, weight 0.25, 98,304 steps; 5 matched seeds and 256 new paths per scenario.",fontsize=8)
     fig.text(.06,.025,"Positive favours the first method. 95% paired seed intervals, conditional on matched paths.",fontsize=7)
