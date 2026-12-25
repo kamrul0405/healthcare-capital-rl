@@ -188,6 +188,11 @@ def main():
             raise ValueError(f"No {tag} files to compare")
         print(f"{tag}: {len(flags)} checked, {sum(flags)} exact matches")
 
+    if (ROOT / "configs/stress.json").is_file():
+        flags = [] if (ROOT / STUDY / "raw/w0-11.npz").is_file() else ["--traces"]
+        subprocess.run([sys.executable, "-m", "src.stress", "--verify", *flags], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/stress_figure.py", "--verify"], cwd=ROOT, check=True)
+
 
 if __name__ == "__main__":
     main()
