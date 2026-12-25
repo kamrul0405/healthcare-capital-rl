@@ -1,0 +1,44 @@
+{
+  "random_control": {
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "episodes": 100,
+    "initial_reset": 71000
+  },
+  "planner": {
+    "logits": [
+      -1,
+      0,
+      1
+    ],
+    "weights": [
+      0,
+      0.25,
+      2
+    ],
+    "gamma": 0.99
+  },
+  "budget": {
+    "steps": 98304,
+    "weights": [
+      0,
+      0.25
+    ],
+    "paths": [
+      62000,
+      62128
+    ],
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  }
+}
