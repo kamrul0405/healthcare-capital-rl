@@ -5,3 +5,4 @@ results/study/stable/w*.npz export-ignore
 results/prices/raw/w*.npz export-ignore
 results/budget/raw/w*.npz export-ignore
 results/randomisation/raw/w*.npz export-ignore
+results/minimum/raw/minimum-*.npz export-ignore

@@ -209,6 +209,11 @@ def main():
         subprocess.run([sys.executable, "-m", "src.icb_workload", "--verify", *flags], cwd=ROOT, check=True)
         subprocess.run([sys.executable, "scripts/icb_figure.py", "--verify"], cwd=ROOT, check=True)
 
+    if (ROOT / "configs/forward.json").is_file():
+        flags = [] if (ROOT / "results/minimum/raw/minimum-11.npz").is_file() else ["--traces"]
+        subprocess.run([sys.executable, "-m", "src.forward_eval", "--verify", *flags], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/forward_figure.py", "--verify"], cwd=ROOT, check=True)
+
 
 if __name__ == "__main__":
     main()

@@ -21,6 +21,7 @@ def eligible(name):
             "requirements.txt", "requirements-analysis.txt", "requirements-replay.txt",
         }
         and not ACTOR.fullmatch(name)
+        and not re.fullmatch(r"results/minimum/raw/minimum-[0-9]+\.npz", name)
         and path.suffix not in {".ttf", ".otf", ".ckpt", ".cleanrlmodel", ".pyc"}
         and ".env" not in path.parts
     )
