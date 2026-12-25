@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ACTOR = re.compile(r"results/(study|prices|budget)/(raw|stable)/w[0-9.]+-[0-9]+\.npz$")
+ACTOR = re.compile(r"results/(study|prices|budget|randomisation)/(raw|stable)/w[0-9.]+-[0-9]+\.npz$")
 
 
 def eligible(name):

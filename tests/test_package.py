@@ -11,6 +11,7 @@ class SupplementaryArchive(unittest.TestCase):
             "results/prices/raw/w0-15.npz",
             "results/study/stable/w0.25-11.npz",
             "results/budget/raw/w0.25-11.npz",
+            "results/randomisation/raw/w0.25-11.npz",
             "paper/study.tex",
             "figures/font.ttf",
             "src/.env",

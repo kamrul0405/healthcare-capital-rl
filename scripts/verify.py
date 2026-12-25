@@ -201,5 +201,14 @@ def main():
         subprocess.run([sys.executable, "scripts/extension_figure.py", "--verify"], cwd=ROOT, check=True)
 
 
+    if (ROOT / "configs/randomisation.json").is_file():
+        actors = ROOT / "results/randomisation/raw/w0-11.npz"
+        flags = [] if actors.is_file() else ["--traces"]
+        subprocess.run([sys.executable, "-m", "src.randomisation_eval", "--verify", *flags], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/randomisation_figure.py", "--verify"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-m", "src.icb_workload", "--verify", *flags], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "scripts/icb_figure.py", "--verify"], cwd=ROOT, check=True)
+
+
 if __name__ == "__main__":
     main()
