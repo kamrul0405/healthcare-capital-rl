@@ -1,0 +1,69 @@
+{
+  "paths": [
+    51000,
+    51512
+  ],
+  "scenarios": [
+    {
+      "id": "holdout",
+      "label": "Fresh baseline",
+      "overrides": {}
+    },
+    {
+      "id": "growth",
+      "label": "Faster demand growth",
+      "overrides": {
+        "growth": 0.018
+      }
+    },
+    {
+      "id": "volatility",
+      "label": "Higher demand volatility",
+      "overrides": {
+        "demand_sd": 0.16
+      }
+    },
+    {
+      "id": "budget",
+      "label": "25% capital budget cut",
+      "overrides": {
+        "budget": 2.25
+      }
+    },
+    {
+      "id": "capacity",
+      "label": "Initial Region C capacity loss",
+      "overrides": {
+        "capacity": [
+          104,
+          62,
+          34.5,
+          113
+        ]
+      }
+    },
+    {
+      "id": "joint",
+      "label": "Combined stress",
+      "overrides": {
+        "growth": 0.018,
+        "demand_sd": 0.16,
+        "budget": 2.25,
+        "capacity": [
+          104,
+          62,
+          34.5,
+          113
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    "coverage_pp",
+    "gap_pp",
+    "minimum_pp",
+    "visits",
+    "low_access_quarters_pp"
+  ],
+  "low_access_threshold": 0.5
+}

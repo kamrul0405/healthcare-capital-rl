@@ -1,0 +1,11 @@
+# Exploratory frozen-policy stress test
+
+Defined 25 December 2026 after the original analyses and before evaluating this extension. This is **post hoc exploratory robustness**, not a new confirmatory hypothesis or a change to the primary experiment.
+
+Assess whether conclusions survive out-of-training-distribution synthetic planning conditions. The frozen regional-price actors (all 15 original fits; weights 0, 0.25 and 2) and all four original rules are evaluated without retraining or selection on a new 512-path bank (seeds 51000–51511). These seeds do not overlap the original test, price, calibration or training seeds. Cross scenarios share standardized demand and price shocks, preserving paired comparisons even when model scales change.
+
+Six scenarios are fixed in [stress configuration](../configs/stress.json): independent fresh baseline; quarterly demand growth from 0.6% to 1.8%; demand-log shock SD from 0.08 to 0.16; capital budget from 3 to 2.25; initial Region C capacity from 46 to 34.5; and all four perturbations together. These are hypothetical design stresses rather than empirically calibrated forecasts. The original demand medians, equipment medians, other initial stocks, installation dynamics and depreciation remain unchanged.
+
+For each seed, average across all selected paths, then report means over the five training seeds and paired two-sided 95% Student t intervals (conditional on the 512 paths). Compare moderate and strong equity PPO with standard PPO, and moderate equity PPO with worst-access-first. A positive coverage, minimum-access or total-visit contrast favors the first method; a negative gap or low-access-quarter contrast favors it. Report the fraction of service quarters with at least one region below 50% of demand served, purely as an illustrative tail-access threshold. No claim of policy optimality, clinical calibration, or statistical significance across the many exploratory comparisons. Rules have no training-seed variance, and their uncertainty across possible path banks is not represented by the PPO intervals.
+
+All scenarios and metrics must be retained; no selective reporting or changes to the original experiment. Authors should examine limitations and verify the generated results before incorporating them into coursework.
