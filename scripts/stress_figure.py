@@ -69,6 +69,8 @@ def draw(dest):
     for ext in ("pdf", "png", "svg"):
         metadata = {"CreationDate": None} if ext == "pdf" else {"Date": None} if ext == "svg" else {}
         fig.savefig(dest / f"stress.{ext}", dpi=320, metadata=metadata)
+    svg = dest / "stress.svg"
+    svg.write_text("".join(line.rstrip() + "\n" for line in svg.read_text(encoding="utf8").splitlines()), encoding="utf8")
     plt.close(fig)
 
 

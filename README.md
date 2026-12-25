@@ -65,9 +65,39 @@ python -m venv .venv
 - **Full Git clone.** Clone [the repository](https://github.com/kamrul0405/healthcare-capital-rl) and check out the revision in the paper. The [study actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/raw), [price actors](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/prices/raw) and [stable-build actor](https://github.com/kamrul0405/healthcare-capital-rl/tree/main/results/study/stable) allow a new evaluation of all policies. This took 18–29 seconds on the test laptop, including the original 16 tests. The upgraded verifier adds five regression tests for completeness, table structure and array integrity. All 20 CSVs, 84 arrays or trajectory bundles and 21 figure exports matched in our Windows test. The verifier accepts numerical differences up to absolute 0.00001 plus relative 0.000001. It reports renderer differences separately.
 - **Regenerate in place.** Run the same Python executable with scripts/rebuild.py to write the analysis outputs, or scripts/rebuild.py --figures-only for the six manuscript figures and the graphical abstract. The current figures are in figures/journal in PDF, editable SVG and 320 dpi PNG. The figures use Times New Roman installed on Windows. Other systems can use Liberation Serif or STIXGeneral for previews. Earlier study and pilot figures remain in separate directories because they document different experiment stages; only the journal figures are the manuscript artwork.
 
+## Independent frozen-policy stress test (exploratory)
+
+The original study remains unchanged. A separately specified, post hoc
+[stress protocol](docs/stress-protocol.md) assesses the 15 frozen PPO actors and
+four rules on 512 new matched paths under six synthetic conditions. These include
+faster growth, higher volatility, a capital cut, loss of initial Region C
+capacity, and all four together. No retraining or test-set tuning was performed.
+
+![Four robustness contrasts](figures/stress/stress.png)
+
+The moderate equity policy still reduces the regional gap versus standard PPO
+in all six scenarios, but its coverage and fairness trade-offs change. The
+priority rule remains a strong alternative. Under combined stress, moderate
+equity PPO improves coverage by 0.18 pp over the priority rule but has a gap
+2.15 pp larger. The results are exploratory, conditional on hypothetical
+stress settings and five paired training seeds, not real-world forecasts.
+
+[Full interpretation](docs/stress-results.md) | [Policy levels](results/stress/summary.csv) |
+[Paired contrasts](results/stress/contrasts.csv) | [Path-level outcomes](results/stress/outcomes.npz)
+
+Full clone: replay the frozen actors; supplementary archive: recompute
+all summaries from the recorded path-level outcomes (cannot independently
+rerun actors without weights). Both modes are included in scripts/verify.py.
+
+~~~powershell
+python -m src.stress --verify
+python -m src.stress --verify --traces
+python scripts/stress_figure.py --verify
+~~~
+
 ## Release and typography checks
 
-All 14 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
+All 15 figure PDFs embed Times New Roman. The manuscript uses Times New Roman
 for prose and NewTX for mathematical symbols. To inspect the embedded fonts,
 install the optional PyMuPDF dependency (not needed for the numerical replay):
 

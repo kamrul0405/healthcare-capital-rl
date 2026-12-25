@@ -22,3 +22,7 @@ The paper covers a scaled PPO reproduction, the main investment comparison and a
 |9|Limitations, conclusions, availability and references.|[Methods and limitations](methods.md), [research software](../README.md#research-software).|
 
 The main contrast uses 128 paths. All estimates in the second price experiment use a separate set of 256 paths. The earlier [pilot](study.md) uses a different service timing convention. Its observations are excluded from both sets.
+
+## Exploratory stress-test supplement
+
+The later [stress protocol](stress-protocol.md) and [stress results](stress-results.md) document a separate post hoc evaluation of frozen policies. All original evidence and conclusions remain unchanged. The path-level outcome cube, two summary tables and four-panel figure are reproducible using the additional verifier checks.
