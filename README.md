@@ -172,7 +172,7 @@ before distribution. The verifier checks packaged file hashes before recomputing
 
 ## Domain-randomised PPO and regional NHS workload transfer (exploratory)
 
-Training across uncertain starting capacity, demand growth and demand volatility adds ten matched 98,304-step fits (983,040 new training transitions), keeping the original PPO implementation, both reward objectives and five seeds. The 256-path independent evaluation found a moderate-equity PPO reward gain of 0.31 pp (0.02–0.60) averaged across four nonnominal scenarios, dominated by a change in the capacity bottleneck (+2.41 pp, 1.80–3.02). On the nominal scenario reward instead fell 0.91 pp (0.50–1.32 loss). This is a generalisation trade-off, not proof of algorithm superiority.
+Training across uncertain starting capacity, demand growth and demand volatility adds ten matched 98,304-step fits (983,040 new training transitions), keeping the original PPO implementation, both reward objectives and five seeds. The 256-path independent evaluation found a moderate-equity PPO reward gain of 0.31 pp (0.02–0.60) averaged across four nonnominal scenarios, dominated by a shift in the relative capacity shortfalls (+2.41 pp, 1.80–3.02). On the nominal scenario reward instead fell 0.91 pp (0.50–1.32 loss). This is a generalisation trade-off, not proof of algorithm superiority.
 
 ![Domain randomisation contrasts](figures/randomisation/domain.png)
 
