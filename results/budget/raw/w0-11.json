@@ -1,0 +1,93 @@
+{
+  "config": {
+    "paper": "https://arxiv.org/abs/1707.06347",
+    "target": "Figure 3, InvertedPendulum-v1, PPO (Clip)",
+    "env": "InvertedPendulum-v4",
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "benchmark_steps": 131072,
+    "threshold": 900,
+    "end_window": 100,
+    "steps": 98304,
+    "weights": [
+      0,
+      0.25
+    ],
+    "test_seeds": [
+      21000,
+      21128
+    ],
+    "price_multipliers": [
+      1,
+      1.25
+    ],
+    "horizon": 20,
+    "demand": [
+      110,
+      85,
+      75,
+      130
+    ],
+    "capacity": [
+      104,
+      62,
+      46,
+      113
+    ],
+    "unit_price": [
+      0.85,
+      1.05,
+      1.35,
+      0.95
+    ],
+    "budget": 3,
+    "growth": 0.006,
+    "demand_sd": 0.08,
+    "price_sd": 0.1,
+    "depreciation": 0.002,
+    "coverage_margin_pp": 1.0,
+    "gap_target_pp": 5
+  },
+  "args": {
+    "exp_name": "ppo_continuous_action",
+    "seed": 11,
+    "torch_deterministic": true,
+    "cuda": false,
+    "track": false,
+    "wandb_project_name": "cleanRL",
+    "wandb_entity": null,
+    "capture_video": false,
+    "save_model": false,
+    "upload_model": false,
+    "hf_entity": "",
+    "env_id": "Investw0s11-v0",
+    "total_timesteps": 98304,
+    "learning_rate": 0.0003,
+    "num_envs": 1,
+    "num_steps": 2048,
+    "anneal_lr": true,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "num_minibatches": 32,
+    "update_epochs": 10,
+    "norm_adv": true,
+    "clip_coef": 0.2,
+    "clip_vloss": true,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": null,
+    "batch_size": 2048,
+    "minibatch_size": 64,
+    "num_iterations": 48
+  },
+  "elapsed_s": 144.58350950002205,
+  "peak_or_end_mib": 592.9765625,
+  "available_mib": 2692.578125,
+  "steps": 98304
+}
